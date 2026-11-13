@@ -123,7 +123,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <!-- CHOIX INSTRUMENT -->
 <div id="tapOv" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,11,15,.92);align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:30px">🎤<br>Touche l'écran<br>pour activer le micro</div>
 <section class="screen" id="s-pick">
-  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v5.8</span></header>
+  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v5.9</span></header>
   <div class="pick">
     <button data-inst="guitar">🎸 Guitare<small>6 cordes · Mi La Ré Sol Si Mi</small></button>
     <button data-inst="uke">🪕 Ukulélé<small>4 cordes · Sol Do Mi La</small></button>
@@ -132,7 +132,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 
 <!-- HUB -->
 <section class="screen" id="s-hub">
-  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v5.8</span><button class="pill" id="switchInst">Changer</button></header>
+  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v5.9</span><button class="pill" id="switchInst">Changer</button></header>
   <button class="tile" data-go="session" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">📅</span><div><b>Séance du jour</b><span id="hubStreak">10–15 min, je te guide étape par étape</span></div></button>
   <button class="tile" id="hubBk" style="display:none;border:1px dashed #4fa3ff"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><span id="hubBkTxt"></span></div></button>
   <details class="grp" data-g="play" open><summary>🎸 Jouer</summary>
@@ -413,7 +413,8 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <!-- SEANCE DU JOUR -->
 <section class="screen" id="s-melSetup">
   <header><button class="back" data-go="hub">‹</button><h1>Mélodies</h1></header>
-  <div class="card"><p class="hint" style="margin:0">Tu grattes un accord, puis tu joues une <b>petite phrase</b> de 2 à 4 notes qui va avec, puis l'accord suivant… Ta main bouge sur le manche, et ça fait de la vraie musique 🎶</p></div>
+  <div class="card"><p class="hint" style="margin:0"><b>Commence par les « accords décorés »</b> : tu gardes l'accord dans la main (il continue de sonner) et tu ajoutes une note de la gamme avec UN doigt, puis tu reviens. C'est ce que t'a expliqué ton prof, et ça sonne toujours 🎶</p></div>
+  <button class="tile" data-go="melExplore" style="background:linear-gradient(135deg,#123a2a,#1e2129);border:1px solid #1e6b48"><span class="ic">🎨</span><div><b>Pioche dans la gamme</b><span>Ce qu'a dit ton prof, en image : les notes à ajouter autour de chaque accord</span></div></button>
   <button class="tile" data-go="melGuide" style="border:1px solid #5a4214"><span class="ic">📘</span><div><b>Comment ça marche ? (le guide)</b><span>Pourquoi ces notes vont avec ces accords · les 7 règles d'une jolie mélodie</span></div></button>
   <button class="tile" data-go="melCreate" style="background:linear-gradient(135deg,#3a2a0c,#1e2129)"><span class="ic">✨</span><div><b>Crée ta mélodie</b><span>Tu choisis la tonalité et les accords, l'app applique les règles</span></div></button>
   <div id="melList"></div>
@@ -450,12 +451,20 @@ details.grp:not([open])>summary::after{content:' ▸';}
     <button class="big sec" data-go="melSetup">Autre mélodie</button>
   </div>
 </section>
+<section class="screen" id="s-melExplore">
+  <header><button class="back" data-go="melSetup">‹</button><h1>Pioche dans la gamme</h1></header>
+  <div class="card"><p class="hint" style="margin:0">Ce que t'a expliqué ton prof, en image : tu gardes l'accord, et tu <b>pioches</b> une note de la gamme juste à côté. Joue librement, il n'y a rien à « réussir » ici.</p></div>
+  <div class="card"><p class="lbl">Tonalité</p><div class="chips sm" id="exKey"></div><p class="lbl" style="margin-top:10px">Suite d'accords</p><div class="chips sm" id="exProg"></div></div>
+  <div class="card"><div class="chips" id="exChips"></div><div class="fb" id="exFb"></div><p style="font-size:14px;line-height:1.45;margin-bottom:0" id="exTxt"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px"><button class="pill" id="exPrev">◀</button><button class="pill" id="exChord">🔊 L'accord</button><button class="pill" id="exDemo">🔊 Exemple décoré</button><button class="pill" id="exNext">▶</button></div></div>
+  <div class="card"><p class="lbl">Comment t'entraîner</p><p style="margin:0;font-size:14px;line-height:1.45">1) Gratte l'accord. 2) Pendant qu'il sonne, joue une note verte, puis reviens sur la note orange de la même corde. 3) Passe à l'accord suivant (▶) et recommence. Quand c'est fluide, fais-le en rythme : gratte sur le temps 1, la note verte sur le 2, retour sur le 3.</p></div>
+</section>
 <section class="screen" id="s-melCreate">
   <header><button class="back" data-go="melSetup">‹</button><h1>Crée ta mélodie</h1></header>
   <div class="card"><p class="lbl">1. La tonalité (la « famille » de notes)</p><div class="chips sm" id="cgKey"></div><p class="hint" id="cgScale" style="margin-bottom:0"></p></div>
   <div class="card"><p class="lbl">2. La suite d'accords</p><div class="chips sm" id="cgProg"></div></div>
-  <div class="card"><p class="lbl">3. Le style de phrase</p><div class="chips sm" id="cgRhy"></div></div>
-  <div class="card"><p class="lbl">4. Bouger sur le manche ?</p><div class="seg" id="cgMove"><button data-v="1">Oui, 2e fois plus haut</button><button data-v="0">Non, reste en bas</button></div></div>
+  <div class="card"><p class="lbl">3. Le genre</p><div class="seg" id="cgDeco"><button data-v="1">🎀 Accords décorés (conseillé)</button><button data-v="0">🎼 Mélodie qui se déplace</button></div></div>
+  <div class="card" id="cgMelOpts"><p class="lbl">Le style de phrase</p><div class="chips sm" id="cgRhy"></div><p class="lbl" style="margin-top:10px">Bouger sur le manche ?</p><div class="seg" id="cgMove"><button data-v="1">Oui, 2e fois plus haut</button><button data-v="0">Non, reste en bas</button></div></div>
   <button class="big" id="cgGen">✨ Fabrique-moi une mélodie</button>
   <p class="hint" style="text-align:center">Pas fan ? Re-appuie : chaque fois c'est une nouvelle mélodie qui suit les mêmes règles. Tu peux garder celles que tu aimes.</p>
 </section>
@@ -465,6 +474,8 @@ details.grp:not([open])>summary::after{content:' ▸';}
     <p><b>La fondamentale</b> : la note qui donne son nom à l'accord. Sur un Ré, c'est le Ré. C'est la « maison » de l'accord.</p>
     <p><b>Les notes de l'accord</b> : un accord, c'est 3 notes (fondamentale + tierce + quinte). Ré majeur = <b>Ré · Fa# · La</b>. Sol = Sol · Si · Ré. Do = Do · Mi · Sol.</p>
     <p style="margin-bottom:0"><b>La gamme (ou tonalité)</b> : la « famille » de 7 notes d'un morceau. Les accords du morceau sont fabriqués <i>avec</i> ces notes. C'est pour ça qu'une note de la gamme ne sonne jamais vraiment faux par-dessus ces accords.</p></div>
+  <div class="card" style="border:1px solid #1e6b48"><p class="lbl">⭐ La règle n°0 (ce que t'a dit ton prof)</p>
+    <p style="margin-bottom:0">Ton prof a raison : la gamme, c'est la boîte où tu <b>pioches</b> des notes à ajouter autour de tes accords. Le secret pour que ça sonne : <b>garde l'accord dans la main</b> pour qu'il continue de sonner, et bouge <b>un seul doigt</b> vers une note de la gamme juste à côté, avant ou après l'accord. Ex : sur un Ré, l'auriculaire case 3 de la corde de Mi aigu (ça fait un Sol), tu l'enlèves, tu reviens sur Fa#. C'est le « Dsus4 », dans des milliers de chansons.</p></div>
   <div class="card"><p class="lbl">🎯 Les 7 règles d'une jolie petite phrase</p>
     <p><b>1. Pars d'une note de l'accord.</b> Tu viens de gratter un Ré ? Commence par Ré, Fa# ou La. C'est une note « sûre » : elle colle à 100 %.</p>
     <p><b>2. Bouge par petits pas.</b> Une note voisine dans la gamme (1 ou 2 cases). C'est comme marcher : ça chante. Les grands sauts, garde-les pour retomber sur une note de l'accord.</p>
@@ -793,7 +804,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </div>
 <script>
 'use strict';
-const VERSION='v5.8';
+const VERSION='v5.9';
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ===================== DONNÉES ===================== */
@@ -961,6 +972,7 @@ function go(name){
   if(name==='ctrl') renderCtrl();
   if(name==='melSetup') renderMelSetup();
   if(name==='melCreate') renderCreate();
+  if(name==='melExplore') renderExplore();
   if((name==='session'||name==='hub')&&SESS.saved){SESS.active=null;restoreCfg();}
   if(name==='tuner') startTuner();
 }
@@ -1084,15 +1096,15 @@ const ding=()=>{if(cfg.ding) beep([2093,3136],0.25,0.25);};
 
 /* ===================== SON D'UNE NOTE (corde pincée synthétique) ===================== */
 const PB={};
-function pluckBuf(midi){
-  if(PB[midi]) return PB[midi];
-  const c=A.ctx,sr=c.sampleRate,f=440*Math.pow(2,(midi-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.round(sr*1.4);
+function pluckBuf(midi,long){
+  const ck=long?midi+'L':midi;if(PB[ck]) return PB[ck];
+  const c=A.ctx,sr=c.sampleRate,f=440*Math.pow(2,(midi-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.round(sr*(long?3.4:1.4));
   const buf=c.createBuffer(1,len,sr),d=buf.getChannelData(0),ring=new Float32Array(N);
   for(let i=0;i<N;i++) ring[i]=Math.random()*2-1;
   for(let k=0;k<2;k++){let prev=ring[N-1];for(let i=0;i<N;i++){const v=ring[i];ring[i]=0.5*(v+prev);prev=v;}} // attaque moins « grinçante »
-  let p=0,mx=0;for(let i=0;i<len;i++){const a=ring[p],b=ring[(p+1)%N];d[i]=a;ring[p]=0.997*0.5*(a+b);p=(p+1)%N;if(Math.abs(a)>mx)mx=Math.abs(a);}
+  const fb=long?0.9988:0.997;let p=0,mx=0;for(let i=0;i<len;i++){const a=ring[p],b=ring[(p+1)%N];d[i]=a;ring[p]=fb*0.5*(a+b);p=(p+1)%N;if(Math.abs(a)>mx)mx=Math.abs(a);}
   for(let i=0;i<len;i++){const env=i<len*0.75?1:1-(i-len*0.75)/(len*0.25);d[i]=d[i]/mx*env;} // fin en douceur
-  return PB[midi]=buf;
+  return PB[ck]=buf;
 }
 /* bus séparé pour les notes jouées par l'app : doux (filtre + petit limiteur), sans le gros gain du métronome → plus de saturation */
 let noteBus=null;
@@ -2447,9 +2459,9 @@ $('diPlay').onclick=()=>{const c=chordDict(cfg.inst)[PC_EN[DI.r]+DI.q];if(c)play
 $('diAdd').onclick=()=>{const k=PC_EN[DI.r]+DI.q;let L=myList();L=L.includes(k)?L.filter(x=>x!==k):L.concat([k]);store.set('my_'+cfg.inst,L);renderDict();};
 
 /* ====================== MES MORCEAUX (suites d'accords) ====================== */
-function strumAt(c,t,vol){drumInit();const mids=c.f.map((f,i)=>f<0?null:I().open[i]+f).filter(x=>x!=null);
+function strumAt(c,t,vol,long){drumInit();const mids=c.f.map((f,i)=>f<0?null:I().open[i]+f).filter(x=>x!=null);
   const bus=getNoteBus(),gv=noteGain(mids.length)*vol*1.1;
-  mids.forEach((m,i)=>{const src=A.ctx.createBufferSource();src.buffer=pluckBuf(m);const g=A.ctx.createGain();g.gain.value=gv;src.connect(g).connect(bus);src.start(t+i*0.018);});}
+  mids.forEach((m,i)=>{const src=A.ctx.createBufferSource();src.buffer=pluckBuf(m,long);const g=A.ctx.createGain();g.gain.value=gv;src.connect(g).connect(bus);src.start(t+i*0.018);});}
 function songsGet(){return store.get('songs_'+cfg.inst,[]);}
 function songsSet(L){store.set('songs_'+cfg.inst,L);}
 function songChord(it){if(!it||it.mark)return null;return chordDict(cfg.inst)[PC_EN[((it.r%12)+12)%12]+it.q];}
@@ -3128,7 +3140,7 @@ function sessSteps(){
   const sw={id:'sw',kind:'warm',ic:'🌊',fr:'Sweep : '+EX[exi].fr,sub:'Au tempo conseillé ('+EX[exi].bpm+' BPM)',run:()=>{cfg.ar={t:2,ex:exi};cfg.ar_={mode:1,bpm:EX[exi].bpm,npb:EX[exi].npb};$('arStart').onclick();}};
   const songs=songsGet();const song=songs.length?pickDay(songs,'song'):null;
   const sg={id:'song',kind:'rev',ic:'🎵',fr:song?'Joue « '+song.name+' »':'Joue la suite « Pop » en Sol',sub:'Par-dessus la batterie, le micro vérifie',run:()=>{const s=song||{name:'Pop en Sol',bpm:80,style:2,passes:2,items:TEMPL[0].it.map(([d,q,bb])=>({r:(7+d)%12,q,b:bb}))};startChrono(false,s);}};
-  const mpool=MELS.filter(m=>(m.lv||0)<=1),md=pickDay(mpool,'mel'),md2=pickDay(MELS.filter(m=>m!==md),'mel2');
+  const mpool=DECOS.map(decoMel),md=pickDay(mpool,'mel'),md2=pickDay(MELS.filter(m=>(m.lv||0)<=1),'mel2');
   const mel=m=>({id:'mel',kind:'mel',ic:'🎶',fr:'Mélodie : « '+m.fr+' »',sub:m.st+' · '+m.key+' · accord → petite phrase',run:()=>{MEL.mel=m;MEL.ev=melBuild(m);startMel();}});
   const plan={1:[memo,om,mel(md)],2:[ry1,ry2,ch],3:[ma,sc,mel(md)],4:[ear(0),ear(3),ear(1)],5:[sg,mel(md),mel(md2)],6:guitar?[sw,sc,mel(md)]:[sc,ry1,mel(md)],0:[ry1,ear(2)]}[dow];
   plan.forEach((x,i)=>steps.push(Object.assign({},x,{id:x.id+'_'+i})));
@@ -3301,6 +3313,7 @@ function placeNotes(mids,zone,prev){
 }
 /* transforme un morceau en liste d'événements (accord / note) pour l'instrument choisi */
 function melBuild(mel){
+  if(mel.deco) return decoEv(mel.dk);
   const D=chordDict(cfg.inst),parsed=mel.segs.map(([c,z,txt])=>({c,z,ns:txt.trim().split(/\s+/).map(x=>{const [n,d]=x.split('/');return {m:noteMidi(n),d:d?+d:1};})}));
   let shift=0;
   if(cfg.inst!=='guitar'){const all=parsed.flatMap(p=>p.ns.map(n=>n.m)),lo=Math.min(...all),hi=Math.max(...all),bot=Math.min(...I().open);
@@ -3321,17 +3334,17 @@ function pluckAt(m,t,vol){const c=A.ctx,src=c.createBufferSource();src.buffer=pl
 function melDemo(mel,ev,from,to){
   drumInit();const c=A.ctx;if(c.state!=='running')c.resume();const beat=60/mel.bpm;let t=c.currentTime+0.15;const t0=t;
   for(let i=from||0;i<(to==null?ev.length:to);i++){const e=ev[i];
-    if(e.t==='c'){strumAt(e.c,t,mel.cb?0.8:0.45);if(mel.cb)t+=mel.cb*beat;}
+    if(e.t==='c'){strumAt(e.c,t,mel.cb?0.75:0.45,1);if(mel.cb)t+=mel.cb*beat;if(e.hold)t+=e.hold*beat;if(e.end)t+=3*beat;}
     else{pluckAt(e.m,t,1.1);t+=e.d*beat;}}
   A.muteUntil=Math.max(A.muteUntil||0,t+1.2);NS.hist=[];MEL.demoEnd=t;return t-t0;
 }
 const MEL={};
-function melAll(){return MELS.concat(store.get('mymel_'+cfg.inst,[]).map(x=>Object.assign({mine:1},x)));}
+function melAll(){return DECOS.map(decoMel).concat(MELS).concat(store.get('mymel_'+cfg.inst,[]).map(x=>Object.assign({mine:1},x)));}
 function renderMelSetup(){
   const all=melAll(),done=store.get('melDone',{});
-  const groups={};all.forEach(m=>{const g=m.mine?'⭐ Mes mélodies':m.st;(groups[g]=groups[g]||[]).push(m);});
+  const groups={};all.forEach(m=>{const g=m.mine?'⭐ Mes mélodies':m.deco?'🎀 Accords décorés (la méthode de ton prof)':'🎼 Mélodies qui se déplacent (plus dur)';(groups[g]=groups[g]||[]).push(m);});
   let h='';
-  for(const g in groups){h+=`<p class="lbl" style="margin:14px 4px 6px">${esc(g)}</p>`+groups[g].map(m=>{const d=done[m.id];return `<button class="tile" data-mel="${m.id}"><span class="ic">${m.ic||'🎶'}</span><div><b>${esc(m.fr)} ${d?'<span style="color:var(--ok)">✓ '+d+'%</span>':''}</b><span>${esc(m.key)} · ${['facile','moyen','plus dur'][m.lv||0]} · ${m.bpm} BPM${m.pd?' · air du domaine public':''}</span></div></button>`;}).join('');}
+  for(const g in groups){h+=`<p class="lbl" style="margin:14px 4px 6px">${esc(g)}</p>`+groups[g].map(m=>{const d=done[m.id];return `<button class="tile" data-mel="${m.id}"><span class="ic">${m.ic||'🎶'}</span><div><b>${esc(m.fr)} ${d?'<span style="color:var(--ok)">✓ '+d+'%</span>':''}</b><span>${m.deco?esc((m.dk.ch||[]).join(' – '))+' · ':''}${esc(m.key)} · ${m.deco?'tu gardes l\'accord':['facile','moyen','plus dur'][m.lv||0]}${m.pd?' · air du domaine public':''}</span></div></button>`;}).join('');}
   $('melList').innerHTML=h;
   $('melList').querySelectorAll('[data-mel]').forEach(b=>b.onclick=()=>openMel(all.find(m=>m.id===b.dataset.mel)));
 }
@@ -3356,13 +3369,15 @@ function melRender(){
   $('meProg').textContent='Étape '+(i+1)+' / '+ev.length;
   const ns=ev.slice(a,b).filter(x=>x.t==='n');
   if(e.t==='c'){$('meKind').textContent='Gratte l\'accord';chordLabel(e.c,'meBig','meSub');$('meDiag').innerHTML=diagram(e.c,true);$('meDiag').style.display='';}
-  else{$('meKind').textContent='Joue la note';$('meBig').textContent=nName(e.m);$('meSub').textContent='corde '+strFull(e.s)+' · case '+e.f+(e.ch?' · sur l\'accord '+e.ch.n:'');$('meDiag').style.display='none';}
+  else{$('meKind').textContent=e.deco?'Garde l\'accord et ajoute :':e.back?'Reviens sur l\'accord':e.walk?'Petite note de basse →':'Joue la note';$('meBig').textContent=nName(e.m);$('meSub').textContent='corde '+strFull(e.s)+' · case '+e.f+(e.how?' · '+e.how:'')+(e.ch&&!e.deco?' · sur l\'accord '+e.ch.n:'');$('meDiag').style.display='none';}
   const fs=ns.map(n=>n.f);const dots=ns.map((n,k)=>{const idx=ev.indexOf(n);const ct=e.ch||(ev[a].t==='c'?ev[a].c:null);
     return {s:n.s,f:n.f,label:nName(n.m),st:idx===MEL.i?'cur':MEL.hits[idx]===true?'done':MEL.hits[idx]===false?'miss':(n.ch&&n.ch.pcs.includes(n.m%12)?'root':'todo')};});
-  $('meFb').innerHTML=ns.length?fretboard({fmin:Math.max(0,Math.min(...fs)-1),fmax:Math.max(4,Math.max(...fs)+1),dots}):'';
+  if(MEL.mel.deco){const cc=e.ch||(e.t==='c'?e.c:null);if(cc)cc.f.forEach((f,s)=>{if(f>=0&&!dots.some(d=>d.s===s&&d.f===f))dots.unshift({s,f,label:nName(I().open[s]+f),st:'todo'});});}
+  const fs2=dots.map(d=>d.f);
+  $('meFb').innerHTML=dots.length?fretboard({fmin:Math.max(0,Math.min(...fs2)-1),fmax:Math.max(4,Math.max(...fs2)+1),dots}):'';
   const nx=ev.slice(b).find(x=>x.t==='c');$('meNext').textContent=nx?'Ensuite : '+nx.c.n:'Dernière phrase !';
 }
-function melAdvance(ok,ts){MEL.hits[MEL.i]=ok;MEL.i++;MEL.evTs=ts;MEL.acc=0;NS.hist=[];
+function melAdvance(ok,ts){MEL.hits[MEL.i]=ok;MEL.i++;MEL.evTs=ts;MEL.acc=0;NS.hist=[];MEL.base=null;MEL.peak=0;
   if(MEL.i>=MEL.ev.length){melFinish(ts);return;}melRender();}
 function melTick(ts){
   const db=levelDb();meter($('meMeter'),db);
@@ -3375,14 +3390,24 @@ function melTick(ts){
     if(!on||!hit||A.lastStrum<MEL.evTs){MEL.acc=0;$('meStatus').textContent='Gratte '+e.c.n;$('meStatus').style.color='';return;}
     const res=judge(ch,e.c);const dt=MEL.lastTs?Math.min(120,ts-MEL.lastTs):50;MEL.lastTs=ts;MEL.acc=Math.max(0,MEL.acc+(res.ok?dt:-dt*0.5));
     $('meStatus').textContent=res.ok?'Oui… tiens-le !':'Gratte '+e.c.n;$('meStatus').style.color=res.ok?'var(--ok)':'';
-    if(MEL.acc>Math.min(300,SEV[cfg.sev].hold)){$('meStatus').textContent='✓ Maintenant la mélodie !';$('meStatus').style.color='var(--ok)';ding();melAdvance(true,ts);MEL.lock=ts+250;}
+    if(MEL.acc>Math.min(300,SEV[cfg.sev].hold)){$('meStatus').textContent=MEL.mel.deco?'✓ Garde-le, et décore !':'✓ Maintenant la mélodie !';$('meStatus').style.color='var(--ok)';ding();melAdvance(true,ts);MEL.lock=ts+250;}
     return;
   }
   const det=hearNote(db);diag('dMel',db,on,null,det?' · j\'entends '+nName(det.midi):'');
+  // retour sur la note de l'accord (pull-off / on relâche) : elle sonne déjà, on la valide toute seule
+  if(e.back){if(ts-MEL.evTs>450){melAdvance(true,ts);}return;}
+  // une note jouée PAR-DESSUS l'accord qui sonne encore : on regarde si cette note-là vient d'apparaître
+  let top=0;for(let m=40;m<=90;m++)if(noteSm[m]>top)top=noteSm[m];
+  const v=noteSm[e.m]||0;if(MEL.base==null)MEL.base=v;
+  // la note doit vraiment APPARAÎTRE (pas juste une harmonique de l'accord qui traîne)
+  const rose=v>Math.max(0.2,MEL.base*1.8+0.12);
+  const cand=on&&ts-A.lastStrum>120&&ts-A.lastStrum<1000&&A.lastStrum>MEL.evTs&&rose&&v>=top*0.5&&!(e.ch&&e.ch.pcs.includes(e.m%12)&&!e.walk);
+  MEL.okF=cand?(MEL.okF||0)+1:0;const over=MEL.okF>=4; // tenue quelques images (pas juste le « tchak » de l'attaque)
+  if(over){$('meStatus').textContent='✓';$('meStatus').style.color='var(--ok)';melAdvance(true,ts);return;}
   if(!det)return;
   // il faut une nouvelle attaque (sinon l'accord qui sonne encore serait pris pour la note)
   const fresh=A.lastStrum>MEL.evTs||ts-MEL.evTs>1300;
-  if(noteOk(det,e.m)&&fresh){$('meStatus').textContent='✓';$('meStatus').style.color='var(--ok)';melAdvance(true,ts);}
+  if(noteOk(det,e.m)&&fresh&&(!e.deco||rose)){$('meStatus').textContent='✓';$('meStatus').style.color='var(--ok)';melAdvance(true,ts);}
   else if(!noteOk(det,e.m)&&A.lastStrum>MEL.evTs+150){$('meStatus').textContent='J\'entends '+nName(det.midi)+' — joue '+nName(e.m)+' (case '+e.f+')';$('meStatus').style.color='var(--ko)';}
 }
 $('meSkip').onclick=()=>{if(MEL.ev&&MEL.i<MEL.ev.length)melAdvance(false,performance.now());};
@@ -3400,13 +3425,114 @@ function melFinish(ts){
   ding();SESS.lastScore=pc;setTimeout(()=>sessDone('mel'),50);
 }
 
+/* ====================== V5.9 — ACCORDS DÉCORÉS (la méthode du prof) ======================
+   Tu GARDES l'accord dans la main (il continue de sonner) et tu bouges UN doigt :
+   une note de la gamme juste à côté d'une note de l'accord, puis tu reviens. (Dsus4 → D → Dsus2, Asus4 → Am…)
+   + une petite note de basse qui « marche » vers l'accord suivant quand ça tombe bien. */
+const KEYSC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10]};
+function chordScale(keyR,mode,c){ // gamme de la tonalité, ajustée si l'accord a une note « en dehors » (le Sol# du Mi en La mineur)
+  let sc=KEYSC[mode].map(i=>(keyR+i)%12);
+  for(const q of c.pcs) if(!sc.includes(q)){const lo=(q+11)%12,hi=(q+1)%12;sc=sc.filter(p=>p!==(sc.includes(lo)?lo:hi)).concat([q]);}
+  return sc;
+}
+function decoOptions(c,sc){
+  const op=I().open,n=op.length,L=[];
+  // les notes qui « décorent » joliment : la 9e (sus2), la 4te (sus4), la 6te. Pas les notes qui frottent (b9, triton, b6).
+  const nice=mm=>[2,5,9].includes(((mm-c.r)%12+12)%12);
+  for(let s=n-1;s>=Math.max(0,n-4);s--){const f=c.f[s];if(f<0)continue;const m=op[s]+f;
+    for(let d=1;d<=3;d++){const mm=m+d;if(sc.includes(mm%12)&&!c.pcs.includes(mm%12)&&nice(mm)&&(f===0?d<=3:d<=2)){L.push({s,f,f2:f+d,m,m2:mm,kind:'up',pr:f===0?1:2+d});break;}}
+    for(let d=1;d<=2;d++){const mm=m-d;if(f-d===0&&sc.includes(mm%12)&&!c.pcs.includes(mm%12)&&nice(mm)){L.push({s,f,f2:0,m,m2:mm,kind:'down',pr:0});break;}}
+  }
+  // d'abord ce qui est facile : lever un doigt vers la corde à vide, puis un hammer depuis une corde à vide, puis le reste
+  return L.map((o,i)=>Object.assign(o,{pr:o.pr+(n-1-o.s)*0.4})).sort((a,b)=>a.pr-b.pr);
+}
+function bassOf(c){const op=I().open;for(let s=0;s<op.length;s++)if(c.f[s]>=0)return {s,f:c.f[s],m:op[s]+c.f[s]};return null;}
+function walkNote(c,nc,sc){ // une note de passage entre la basse de cet accord et celle du suivant
+  if(!nc||cfg.inst!=='guitar')return null;const a=bassOf(c),b=bassOf(nc);if(!a||!b)return null;
+  const d=b.m-a.m;if(Math.abs(d)<2||Math.abs(d)>4)return null;const dir=Math.sign(d);
+  for(let m=a.m+dir;m!==b.m;m+=dir){if(sc.includes(((m%12)+12)%12)){const op=I().open;
+    for(let s=0;s<3;s++){const f=m-op[s];if(f>=0&&f<=4)return {s,f,m};}}}
+  return null;
+}
+/* fabrique un morceau « décoré » : chaque mesure = gratte (1 temps) + décoration (hammer-on / pull-off) + basse qui marche */
+function decoBuild(keyR,mode,keys,opt){
+  opt=opt||{};const D=chordDict(cfg.inst),cs=keys.map(k=>D[k]).filter(Boolean);const ev=[];
+  const rnd=opt.seed!=null?(()=>{let x=opt.seed;return()=>{x=(x*16807)%2147483647;return x/2147483647;};})():Math.random;
+  const reps=opt.reps||2;const used={};
+  for(let r=0;r<reps;r++)cs.forEach((c,i)=>{
+    const nc=r===reps-1&&i===cs.length-1?null:cs[(i+1)%cs.length],sc=chordScale(keyR,mode,c);
+    ev.push({t:'c',c});
+    const O=decoOptions(c,sc);
+    // on change de décoration d'une fois sur l'autre (variété), en préférant la corde aiguë
+    let o=null;if(O.length){const n3=Math.min(3,O.length),u=used[c.key]||0;o=O[(u+Math.floor(rnd()*n3))%n3];used[c.key]=u+1;}
+    const w=walkNote(c,nc,sc);
+    if(o){ // la note voisine (hammer-on ou pull-off), puis retour sur la note de l'accord
+      ev.push({t:'n',s:o.s,f:o.f2,m:o.m2,d:1,ch:c,deco:1,how:o.kind==='up'?'hammer-on (pose un doigt)':'pull-off (lève le doigt)'});
+      ev.push({t:'n',s:o.s,f:o.f,m:o.m,d:w?1:2,ch:c,back:1});
+      if(w)ev.push({t:'n',s:w.s,f:w.f,m:w.m,d:1,ch:c,walk:1});}
+    else if(w)ev.push({t:'n',s:w.s,f:w.f,m:w.m,d:3,ch:c,walk:1});
+    else ev[ev.length-1].hold=3;
+  });
+  // fin : l'accord de la maison, qui sonne
+  const home=D[PC_EN[keyR]+(mode==='min'?'m':'')];if(home)ev.push({t:'c',c:home,end:1});
+  return ev;
+}
+const DECOS=[
+ {id:'dD',fr:'Le classique du Ré',key:'Ré majeur',r:2,mode:'maj',ch:['D','G','A','D'],bpm:72,ic:'🎀',
+  why:'Sur le Ré, tu poses l\'auriculaire case 3 de la corde de Mi aigu (Dsus4) puis tu l\'enlèves : LA décoration la plus jouée au monde. Sur le La et le Sol, pareil avec un doigt libre. L\'accord continue de sonner, donc tout va ensemble.'},
+ {id:'dPop',fr:'Pop décorée',key:'Sol majeur',r:7,mode:'maj',ch:['G','D','Em','C'],bpm:76,ic:'🌤️',
+  why:'Les 4 accords de la pop. Chaque mesure : tu grattes, tu ajoutes une note de la gamme de Sol juste à côté d\'une note de l\'accord, tu reviens, et la basse descend Sol → Fa# → Mi pour aller vers le Mi mineur.'},
+ {id:'dFolk',fr:'Folk du dimanche',key:'Do majeur',r:0,mode:'maj',ch:['C','Am','Dm','G'],bpm:72,ic:'🌾',
+  why:'Do → La mineur : la basse descend Do → Si → La toute seule. Les décorations sur le Ré mineur et le La mineur (sus2 / sus4) donnent ce son « guitare au coin du feu ».'},
+ {id:'dBal',fr:'Ballade en Mi mineur',key:'Mi mineur (gamme de Sol)',r:7,mode:'maj',ch:['Em','C','G','D'],bpm:66,ic:'🌙',
+  why:'Em → C → G → D : beaucoup de cordes à vide, donc ça résonne. Les décorations en hammer-on sur cordes à vide sonnent très « ballade acoustique ».'},
+ {id:'dCty',fr:'Country qui marche',key:'Sol majeur',r:7,mode:'maj',ch:['G','C','G','D'],bpm:84,ic:'🤠',
+  why:'Ici la vedette, c\'est la basse : elle marche d\'un accord à l\'autre (Sol → La → Si → Do). Plus une petite décoration en haut à chaque mesure.'},
+ {id:'dRock',fr:'Rock\'n\'roll en La',key:'La majeur',r:9,mode:'maj',ch:['A','D','E','A'],bpm:88,ic:'🤘',
+  why:'Les 3 accords du rock\'n\'roll (I–IV–V). Asus4 / Dsus4 / Esus4 : on « tire » l\'accord puis on le relâche. C\'est le son de plein de vieux tubes rock.'},
+ {id:'dMin',fr:'Mineur mystérieux',key:'La mineur',r:9,mode:'min',ch:['Am','Dm','Am','E'],bpm:68,ic:'🔮',
+  why:'En La mineur. Sur le Mi, la gamme prend un Sol# (pas un Sol) pour coller à l\'accord : l\'app le fait pour toi, c\'est ce qui ramène vers le La mineur.'},
+ {id:'dCelt',fr:'Celtique',key:'Ré (mode irlandais)',r:7,mode:'maj',ch:['D','C','G','D'],bpm:80,ic:'🍀',
+  why:'Ré avec un Do au lieu d\'un Do# (gamme de Sol) : d\'où l\'accord de C. Les décorations sur les cordes à vide sonnent comme une cornemuse.'},
+];
+function decoMel(d){return {id:d.id,fr:d.fr,st:'Accords décorés',ic:d.ic,lv:0,bpm:d.bpm,ts:4,cb:1,key:d.key,why:d.why,deco:1,dk:d};}
+function decoEv(d){return decoBuild(d.r,d.mode,d.ch,{seed:d.seed!=null?d.seed:7+d.id.length});}
+
+/* ---------- EXPLORER : « pioche dans la gamme autour de l'accord » ---------- */
+const EXP={k:0,p:0,i:0};
+function renderExplore(){
+  const K=MKEYS[EXP.k],P=MPROG[K.mode][EXP.p%MPROG[K.mode].length],D=chordDict(cfg.inst);
+  $('exKey').innerHTML=MKEYS.map((k,i)=>`<button class="chip ${EXP.k===i?'on':''}" data-i="${i}">${k.fr}</button>`).join('');
+  $('exKey').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{EXP.k=+b.dataset.i;EXP.p=0;EXP.i=0;renderExplore();});
+  $('exProg').innerHTML=MPROG[K.mode].map((p,i)=>`<button class="chip ${EXP.p===i?'on':''}" data-i="${i}">${p.fr}</button>`).join('');
+  $('exProg').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{EXP.p=+b.dataset.i;EXP.i=0;renderExplore();});
+  const keys=P.d.map(([d,q])=>PC_EN[(K.r+d)%12]+q).filter(k=>D[k]);EXP.keys=keys;EXP.i%=keys.length;
+  $('exChips').innerHTML=keys.map((k,i)=>`<button class="chip ${EXP.i===i?'on':''}" data-i="${i}">${D[k].n}</button>`).join('');
+  $('exChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{EXP.i=+b.dataset.i;renderExplore();});
+  const c=D[keys[EXP.i]],sc=chordScale(K.r,K.mode,c),O=decoOptions(c,sc),op=I().open;
+  const fmax=Math.max(4,...c.f)+1,dots=[];
+  c.f.forEach((f,s)=>{if(f>=0)dots.push({s,f,label:nName(op[s]+f),st:'root'});});
+  O.forEach(o=>{if(!dots.some(x=>x.s===o.s&&x.f===o.f2))dots.push({s:o.s,f:o.f2,label:nName(o.m2),st:'done'});});
+  op.forEach((o,s)=>{for(let f=0;f<=fmax;f++){if(dots.some(x=>x.s===s&&x.f===f))continue;if(sc.includes((o+f)%12)&&f<=Math.max(...c.f)+1)dots.push({s,f,label:nName(o+f),st:'todo'});}});
+  $('exFb').innerHTML=fretboard({fmin:0,fmax,dots});
+  $('exTxt').innerHTML=`<b>${c.n}</b> = ${c.pcs.map(p=>PC_FR[p]).join(' · ')} (orange). En <b style="color:var(--ok)">vert</b> : les notes de la gamme qu'un seul doigt peut ajouter sans lâcher l'accord`+(O.length?' — '+O.map(o=>nName(o.m2)+' (corde '+strFull(o.s)+' case '+o.f2+')').join(', '):'')+`. En gris : le reste de la gamme autour.`;
+  EXP.c=c;EXP.O=O;
+}
+$('exChord').onclick=()=>{if(EXP.c){drumInit();strumAt(EXP.c,A.ctx.currentTime+0.05,0.9,1);A.muteUntil=A.ctx.currentTime+3;}};
+$('exDemo').onclick=()=>{if(!EXP.c)return;drumInit();const c=EXP.c,t=A.ctx.currentTime+0.1,b=60/72;strumAt(c,t,0.85,1);
+  let k=1;for(const o of EXP.O.slice(0,3)){pluckAt(o.m2,t+k*b,1.2);pluckAt(o.m,t+(k+0.5)*b,1.1);k+=1.5;}A.muteUntil=t+k*b+1.5;};
+$('exPrev').onclick=()=>{if(EXP.keys){EXP.i=(EXP.i+EXP.keys.length-1)%EXP.keys.length;renderExplore();}};
+$('exNext').onclick=()=>{if(EXP.keys){EXP.i=(EXP.i+1)%EXP.keys.length;renderExplore();}};
+
 /* ---------- CRÉE TA MÉLODIE : le générateur qui suit les règles ---------- */
 const MKEYS=[{fr:'Sol majeur',r:7,mode:'maj'},{fr:'Do majeur',r:0,mode:'maj'},{fr:'Ré majeur',r:2,mode:'maj'},{fr:'La majeur',r:9,mode:'maj'},{fr:'La mineur',r:9,mode:'min'},{fr:'Mi mineur',r:4,mode:'min'},{fr:'Ré mineur',r:2,mode:'min'}];
 const MPROG={maj:[{fr:'Pop (I–V–vi–IV)',d:[[0,''],[7,''],[9,'m'],[5,'']]},{fr:'Années 50 (I–vi–IV–V)',d:[[0,''],[9,'m'],[5,''],[7,'']]},{fr:'Folk (I–IV–I–V)',d:[[0,''],[5,''],[0,''],[7,'']]},{fr:'Ballade (vi–IV–I–V)',d:[[9,'m'],[5,''],[0,''],[7,'']]}],
   min:[{fr:'Andalouse (i–VII–VI–V)',d:[[0,'m'],[10,''],[8,''],[7,'']]},{fr:'Épique (i–VI–III–VII)',d:[[0,'m'],[8,''],[3,''],[10,'']]},{fr:'Mineur simple (i–iv–v–i)',d:[[0,'m'],[5,'m'],[7,'m'],[0,'m']]},{fr:'Rock mineur (i–VII–VI–VII)',d:[[0,'m'],[10,''],[8,''],[10,'']]}]};
 const MRHY=[{fr:'Calme (2 notes)',r:[[1,1]]},{fr:'Chantant (3 notes)',r:[[.5,.5,1],[1,.5,.5]]},{fr:'Qui roule (4 croches)',r:[[.5,.5,.5,.5]]},{fr:'Mélange',r:[[1,1],[.5,.5,1],[.5,.5,.5,.5],[1,.5,.5]]}];
-const CG={k:0,p:0,r:1,move:1};
+const CG={k:0,p:0,r:1,move:1,deco:1};
 function genMelody(){
+  if(CG.deco){const K=MKEYS[CG.k],P=MPROG[K.mode][CG.p%MPROG[K.mode].length],D=chordDict(cfg.inst);const keys=P.d.map(([d,q])=>PC_EN[(K.r+d)%12]+q).filter(k=>D[k]);const seed=1+Math.floor(Math.random()*1e6);
+    return {id:'gen'+Date.now(),fr:'Mes accords décorés en '+K.fr,st:'Créée',ic:'✨',lv:0,bpm:74,ts:4,cb:1,key:K.fr,deco:1,dk:{r:K.r,mode:K.mode,ch:keys,seed},why:'Pour chaque accord, l\'app a choisi une note de la gamme de '+K.fr+' juste à côté d\'une note de l\'accord (un seul doigt à bouger), plus une note de basse qui marche vers l\'accord suivant quand ça tombe bien. On finit sur l\'accord de la maison.'};}
   const K=MKEYS[CG.k],P=MPROG[K.mode][CG.p%MPROG[K.mode].length],R=MRHY[CG.r];
   const sc=(K.mode==='maj'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10]).map(i=>(K.r+i)%12);
   const D=chordDict(cfg.inst);
@@ -3455,6 +3581,7 @@ function renderCreate(){
   $('cgRhy').innerHTML=MRHY.map((p,i)=>`<button class="chip ${CG.r===i?'on':''}" data-i="${i}">${p.fr}</button>`).join('');
   $('cgRhy').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CG.r=+b.dataset.i;renderCreate();});
   segInit('cgMove',CG.move,v=>{CG.move=+v;});
+  segInit('cgDeco',CG.deco,v=>{CG.deco=+v;renderCreate();});$('cgMelOpts').style.display=CG.deco?'none':'';
   const sc=(K.mode==='maj'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10]).map(i=>PC_FR[(K.r+i)%12]);
   $('cgScale').innerHTML='Les notes de la gamme de '+K.fr+' : <b>'+sc.join(' · ')+'</b>';
 }
