@@ -123,7 +123,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <!-- CHOIX INSTRUMENT -->
 <div id="tapOv" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,11,15,.92);align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:30px">🎤<br>Touche l'écran<br>pour activer le micro</div>
 <section class="screen" id="s-pick">
-  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.2</span></header>
+  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.3</span></header>
   <div class="pick">
     <button data-inst="guitar">🎸 Guitare<small>6 cordes · Mi La Ré Sol Si Mi</small></button>
     <button data-inst="uke">🪕 Ukulélé<small>4 cordes · Sol Do Mi La</small></button>
@@ -132,7 +132,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 
 <!-- HUB -->
 <section class="screen" id="s-hub">
-  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.2</span><button class="pill" id="switchInst">Changer</button></header>
+  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.3</span><button class="pill" id="switchInst">Changer</button></header>
   <button class="tile" data-go="session" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">📅</span><div><b>Séance du jour</b><span id="hubStreak">10–15 min, je te guide étape par étape</span></div></button>
   <button class="tile" id="hubBk" style="display:none;border:1px dashed #4fa3ff"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><span id="hubBkTxt"></span></div></button>
   <button class="tile" data-go="adv" style="background:linear-gradient(135deg,#1c2a4a,#1e2129);border:1px solid #2f4f8a"><span class="ic">🏰</span><div><b>Aventure <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>4 mondes, 24 niveaux, des étoiles et des boss</span></div></button>
@@ -555,7 +555,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </section>
 <section class="screen" id="s-riffSel">
   <header><button class="back" data-go="gmSetup">‹</button><h1>Riff Hero</h1></header>
-  <div class="card"><p class="hint" style="margin:0">Les notes défilent sur la route <b>au rythme</b> (comme Guitar Hero) : joue chaque note quand elle touche la ligne orange. Le numéro = la case. En 🐢 Débutant, le tempo est ralenti.</p></div>
+  <div class="card"><p class="hint" style="margin:0">Les notes défilent sur la route <b>au rythme</b> (comme Guitar Hero) : joue chaque note quand elle touche la ligne orange. Le numéro = la case. En 🐢 Débutant, <b>la route s'arrête et t'attend</b> à chaque note.</p></div>
   <div id="riffList"></div>
 </section>
 <section class="screen" id="s-session">
@@ -862,7 +862,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </div>
 <script>
 'use strict';
-const VERSION='v6.2';
+const VERSION='v6.3';
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ===================== DONNÉES ===================== */
@@ -1750,7 +1750,7 @@ function fretboard(o){
     g+=`<line x1="${cfg.lefty?Rm:L}" y1="${y}" x2="${cfg.lefty?W-L:W-Rm}" y2="${y}" stroke="${hl?'#f5a524':'#aab0bd'}" stroke-width="${hl?3.5:1.2+(n-1-s)*0.3*(n===6?1:0.5)}" opacity="${o.hl!=null&&!hl?0.45:1}"/>`;
     g+=`<text x="${cfg.lefty?W-L+8:L-8}" y="${y+4}" text-anchor="${cfg.lefty?'start':'end'}" font-size="11" font-weight="700" fill="${hl?'#f5a524':'#9aa1b0'}">${inst.strNames[s]}</text>`;}
   for(let f=fmin;f<=fmax;f++) g+=`<text x="${X(f)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#6c7383">${f}</text>`;
-  const col={todo:['#272b35','#9aa1b0','#9aa1b0'],cur:['#f5a524','#f5a524','#1a1200'],done:['#34c77b','#34c77b','#04210f'],miss:['#ef5350','#ef5350','#fff'],ans:['#4fa3ff','#4fa3ff','#fff'],root:['#3a2f18','#f5a524','#f5a524']};
+  const col={ghost:['#3b1d5c','#b47cff','#e6d4ff'],todo:['#272b35','#9aa1b0','#9aa1b0'],cur:['#f5a524','#f5a524','#1a1200'],done:['#34c77b','#34c77b','#04210f'],miss:['#ef5350','#ef5350','#fff'],ans:['#4fa3ff','#4fa3ff','#fff'],root:['#3a2f18','#f5a524','#f5a524']};
   for(const d of (o.dots||[])){const c=col[d.st||'todo'];const x=X(d.f),y=Y(d.s);
     g+=`<circle cx="${x}" cy="${y}" r="${d.st==='cur'?12:10.5}" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;
     if(d.label!=null) g+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${String(d.label).length>2?8:10}" font-weight="800" fill="${c[2]}">${d.label}</text>`;}
@@ -1772,7 +1772,7 @@ function maNext(){
   const pcs=cfg.maAll&&!MA.limit?[...Array(12).keys()]:NAT;
   let s,pc;do{s=strs[Math.floor(Math.random()*strs.length)];pc=pcs[Math.floor(Math.random()*pcs.length)];}while(MA.cur&&MA.cur.s===s&&MA.cur.pc===pc&&(strs.length>1||pcs.length>1));
   const o=I().open[s];const frets=[];for(let f=0;f<=12;f++) if((o+f)%12===pc) frets.push(f);
-  MA.cur={s,pc,frets,mids:frets.map(f=>o+f)};MA.lock=0;MA.shown=false;NS.hist=[];
+  MA.cur={s,pc,frets,mids:frets.map(f=>o+f)};MA.lock=0;MA.shown=false;MA.ghost=null;NS.hist=[];
   $('maNote').textContent=PC_FR[pc];$('maStrTxt').textContent='sur la corde de '+strFull(s);
   $('maFb').innerHTML=fretboard({fmin:0,fmax:12,hl:s});
   $('maStatus').textContent='J\'écoute… joue la note';$('maStatus').style.color='';$('maCount').textContent=MA.limit?(MA.tries+1)+' / '+MA.limit:MA.done+' ✓';
@@ -1800,7 +1800,9 @@ function maTick(ts){
     const card=$('maCard');card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');
     MA.lock=ts+1300;
   } else {
-    $('maStatus').textContent='J\'entends '+nName(det.midi)+' — cherche '+PC_FR[MA.cur.pc];$('maStatus').style.color='var(--ko)';
+    const tg={s:MA.cur.s,f:MA.cur.frets[0]},gh=ghostOf(det.midi,tg);
+    if(!MA.shown&&(!MA.ghost||MA.ghost.m!==det.midi)){MA.ghost=gh;$('maFb').innerHTML=fbWithGhost({fmin:0,fmax:12,hl:MA.cur.s,dots:[]},gh);}
+    $('maStatus').textContent='Tu joues '+nName(det.midi)+(gh?' (en violet, corde '+strFull(gh.s)+' case '+gh.f+' ?)':'')+' — cherche '+PC_FR[MA.cur.pc]+' sur la corde surlignée';$('maStatus').style.color='#b47cff';
   }
 }
 $('maMap').onclick=()=>go('map');
@@ -1989,7 +1991,7 @@ function seqRender(){
   const dots=P.list.map(x=>({s:x.s,f:x.f,label:nName(x.m),st:(SQ.root!=null&&x.m%12===SQ.root)?'root':'todo'}));
   for(let k=0;k<Math.min(SQ.idx,n.length);k++){if(SQ.hits[k]===true)dots[P.map[k]].st='done';if(SQ.hits[k]===false)dots[P.map[k]].st='miss';}
   if(SQ.idx<n.length) dots[P.map[i]].st='cur';
-  $('qFb').innerHTML=fretboard({fmin:g.fmin,fmax:g.fmax,dots});
+  $('qFb').innerHTML=fbWithGhost({fmin:g.fmin,fmax:g.fmax,dots},performance.now()-(SQ.ghostT||0)<2500?SQ.ghost:null);
   const TN={h:' · hammer-on',p:' · pull-off',sl:' · slide'};
   const nx=n[i+1];
   const c=n[i];$('qNote').textContent=nName(c.m);$('qWhere').textContent='corde '+strFull(c.s)+' · case '+c.f+(TN[c.t]||'')+(g.custom?'':(nx&&nx.m<c.m?' · ⬇':' · ⬆'));
@@ -2008,11 +2010,12 @@ function seqTick(ts){
     if(!SQ.startTs) SQ.startTs=ts;
     if(!det) return;
     const t=n[SQ.idx].m;
-    if(noteOk(det,t)){SQ.hits[SQ.idx]=true;SQ.idx++;NS.hist=[];
+    if(noteOk(det,t)){SQ.hits[SQ.idx]=true;SQ.idx++;NS.hist=[];SQ.ghost=null;
       if(SQ.idx>=n.length){if(SQ.loop){seqLap(ts);return;}seqFinish(ts);return;}
       seqRender();$('qStatus').textContent='✓';$('qStatus').style.color='var(--ok)';
     } else if(det.midi!==(SQ.idx>0?n[SQ.idx-1].m:-1)){
-      $('qStatus').textContent='J\'entends '+nName(det.midi)+' — joue '+nName(t)+' (case '+n[SQ.idx].f+')';$('qStatus').style.color='var(--ko)';
+      const tg=n[SQ.idx],gh=ghostOf(det.midi,tg);if(!SQ.ghost||SQ.ghost.m!==det.midi||performance.now()-SQ.ghostT>2500){SQ.ghost=gh;SQ.ghostT=performance.now();seqRender();}
+      $('qStatus').textContent='Tu joues '+nName(det.midi)+' (en violet) → '+(ghostHint(gh,tg)||'joue '+nName(t));$('qStatus').style.color='#b47cff';
     }
     return;
   }
@@ -2032,6 +2035,7 @@ function seqTick(ts){
   for(const j of [k-1,k,k+1]){if(j<0||j>=n.length||SQ.hits[j]===true)continue;
     const s0=SQ.countIn+j*SQ.slot;if(t>=s0-tol&&t<=s0+SQ.slot+tol&&noteOk(det,n[j].m)){SQ.hits[j]=true;NS.hist=[];}}
   for(let j=0;j<n.length;j++){if(SQ.hits[j]==null&&t>SQ.countIn+(j+1)*SQ.slot+tol)SQ.hits[j]=false;}
+  if(det&&k>=0&&k<n.length&&!noteOk(det,n[k].m)&&!(k>0&&noteOk(det,n[k-1].m))&&(!SQ.ghost||SQ.ghost.m!==det.midi)){SQ.ghost=ghostOf(det.midi,n[k]);SQ.ghostT=performance.now();seqRender();}
   if(k!==SQ.cur&&k<n.length){SQ.cur=k;SQ.idx=k;seqRender();}
   $('qBar').style.width=Math.min(100,(t-SQ.countIn)/(SQ.slot*n.length)*100)+'%';
   $('qBeat').textContent=SQ.bpm+' BPM';
@@ -3544,10 +3548,10 @@ function melRender(){
     return {s:n.s,f:n.f,label:nName(n.m),st:idx===MEL.i?'cur':MEL.hits[idx]===true?'done':MEL.hits[idx]===false?'miss':(n.ch&&n.ch.pcs.includes(n.m%12)?'root':'todo')};});
   if(MEL.mel.deco){const cc=e.ch||(e.t==='c'?e.c:null);if(cc)cc.f.forEach((f,s)=>{if(f>=0&&!dots.some(d=>d.s===s&&d.f===f))dots.unshift({s,f,label:nName(I().open[s]+f),st:'todo'});});}
   const fs2=dots.map(d=>d.f);
-  $('meFb').innerHTML=dots.length?fretboard({fmin:Math.max(0,Math.min(...fs2)-1),fmax:Math.max(4,Math.max(...fs2)+1),dots}):'';
+  $('meFb').innerHTML=dots.length?fbWithGhost({fmin:Math.max(0,Math.min(...fs2)-1),fmax:Math.max(4,Math.max(...fs2)+1),dots},performance.now()-(MEL.ghostT||0)<2500?MEL.ghost:null):'';
   const nx=ev.slice(b).find(x=>x.t==='c');$('meNext').textContent=nx?'Ensuite : '+nx.c.n:'Dernière phrase !';
 }
-function melAdvance(ok,ts){MEL.hits[MEL.i]=ok;MEL.i++;MEL.evTs=ts;MEL.acc=0;NS.hist=[];MEL.base=null;MEL.peak=0;
+function melAdvance(ok,ts){MEL.ghost=null;MEL.hits[MEL.i]=ok;MEL.i++;MEL.evTs=ts;MEL.acc=0;NS.hist=[];MEL.base=null;MEL.peak=0;
   if(MEL.i>=MEL.ev.length){melFinish(ts);return;}melRender();}
 function melTick(ts){
   const db=levelDb();meter($('meMeter'),db);
@@ -3578,7 +3582,8 @@ function melTick(ts){
   // il faut une nouvelle attaque (sinon l'accord qui sonne encore serait pris pour la note)
   const fresh=A.lastStrum>MEL.evTs||ts-MEL.evTs>1300;
   if(noteOk(det,e.m)&&fresh&&(!e.deco||rose)){$('meStatus').textContent='✓';$('meStatus').style.color='var(--ok)';melAdvance(true,ts);}
-  else if(!noteOk(det,e.m)&&A.lastStrum>MEL.evTs+150){$('meStatus').textContent='J\'entends '+nName(det.midi)+' — joue '+nName(e.m)+' (case '+e.f+')';$('meStatus').style.color='var(--ko)';}
+  else if(!noteOk(det,e.m)&&A.lastStrum>MEL.evTs+150){const gh=ghostOf(det.midi,e);if(!MEL.ghost||MEL.ghost.m!==det.midi||performance.now()-MEL.ghostT>2500){MEL.ghost=gh;MEL.ghostT=performance.now();melRender();}
+    $('meStatus').textContent='Tu joues '+nName(det.midi)+' (en violet) → '+(ghostHint(gh,e)||'joue '+nName(e.m));$('meStatus').style.color='#b47cff';}
 }
 $('meSkip').onclick=()=>{if(MEL.ev&&MEL.i<MEL.ev.length)melAdvance(false,performance.now());};
 $('meEar').onclick=()=>{if(!MEL.ev)return;const [a,b]=melSegRange(Math.min(MEL.i,MEL.ev.length-1));melDemo(MEL.mel,MEL.ev,a,b);};
@@ -3769,7 +3774,7 @@ const GAMES=[
  {id:'echo',ic:'🔁',fr:'L\'écho',sub:'L\'app joue 2 notes de la gamme, tu les rejoues. Puis 3, puis 4… Jusqu\'où tu tiens ?'},
  {id:'hunt',ic:'🎯',fr:'La chasse aux notes',sub:'Une note est donnée (ex : Ré). Trouve-la dans TOUTES ses octaves sur le manche, du grave à l\'aigu, avant la fin du chrono. Le meilleur jeu pour connaître ton manche.'},
  {id:'riff',ic:'🎸',fr:'Riff Hero',sub:'Comme Guitar Hero : des riffs qui défilent sur la route au rythme du métronome. 10 riffs, du rock au funk.'},
- {id:'snake',ic:'🐍',fr:'Le serpent',sub:'Tu diriges le serpent en jouant des notes : chaque direction a sa note. Mange les pommes 🍎. En Débutant : les cordes à vide.'},
+ {id:'snake',ic:'🐍',fr:'Le serpent',sub:'Tu diriges le serpent en jouant des notes : chaque direction a sa note. Mange les pommes 🍎. En Débutant : cordes à vide, et il avance d\'une case à chaque note (il t\'attend).'},
  {id:'sprint',ic:'⏱️',fr:'Le sprint',sub:'60 secondes : monte et descends la gamme le plus vite possible, sans faute. Bats ton record de notes !'},
 ];
 function gmScale(){const st=scState(),sc=SCALES[st.t],g=genScale(st.root,sc,st.pos||0);const asc=g.notes.slice(0,Math.ceil(g.notes.length/2));
@@ -3782,20 +3787,20 @@ function renderGmSetup(){
   $('gmList').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{GM.defi=null;if(b.dataset.gm==='riff'){go('riffSel');return;}startGame(b.dataset.gm);});
 }
 async function startGame(id){
-  const S=gmScale();Object.assign(GM,{id,S,rt0:0,helpM:null,maxLen:3,score:0,combo:0,best:0,hits:0,miss:0,lives:3,t0:0,last:0,parts:[],over:false,lastMidi:-1,lastEv:0,msg:'',msgT:0,shake:0});
+  const S=gmScale();Object.assign(GM,{id,S,lastOnT:0,ghost:null,fbO:null,rt0:0,helpM:null,maxLen:3,score:0,combo:0,best:0,hits:0,miss:0,lives:3,t0:0,last:0,parts:[],over:false,lastMidi:-1,lastEv:0,msg:'',msgT:0,shake:0});
   go('gm');$('gmTitle').textContent=GAMES.find(g=>g.id===id).ic+' '+GAMES.find(g=>g.id===id).fr;$('gmRes').style.display='none';$('gmPlay').style.display='';
   gmHelp();const cv=$('gmCv'),dpr=window.devicePixelRatio||1,w=cv.clientWidth||358;cv.width=w*dpr;cv.height=380*dpr;GM.W=w;GM.H=380;GM.cx=cv.getContext('2d');GM.cx.setTransform(dpr,0,0,dpr,0,0);
   ({race:raceInit,war:warInit,inv:invInit,echo:echoInit,hunt:huntInit,sprint:sprintInit,riff:riffInit,snake:snakeInit})[id]();
-  if(id==='riff'){const ns=GM.rb.notes,fs=ns.map(n=>n.f);$('gmFb').innerHTML=fretboard({fmin:Math.max(0,Math.min(...fs)-1),fmax:Math.max(4,Math.max(...fs)+1),dots:posList(ns).list.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:'todo'}))});$('gmFbL').textContent='Les notes du riff';}
-  if(id==='snake'){const op=I().open,dots=[];GM.map.forEach((pc,k)=>{op.forEach((o,s)=>{for(let f=0;f<=5;f++)if((o+f)%12===pc)dots.push({s,f,label:['→','↓','←','↑'][k]+PC_FR[pc],st:'ans'});});});$('gmFb').innerHTML=fretboard({fmin:0,fmax:5,dots});$('gmFbL').textContent='Les notes qui dirigent le serpent';}
+  if(id==='riff'){const ns=GM.rb.notes,fs=ns.map(n=>n.f);gmFbSet({fmin:Math.max(0,Math.min(...fs)-1),fmax:Math.max(4,Math.max(...fs)+1),dots:posList(ns).list.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:'todo'}))});$('gmFbL').textContent='Les notes du riff';}
+  if(id==='snake'){const op=I().open,dots=[];GM.map.forEach((pc,k)=>{op.forEach((o,s)=>{for(let f=0;f<=5;f++)if((o+f)%12===pc)dots.push({s,f,label:['→','↓','←','↑'][k]+PC_FR[pc],st:'ans'});});});gmFbSet({fmin:0,fmax:5,dots});$('gmFbL').textContent='Les notes qui dirigent le serpent';}
   if(cfg.gmDuel)$('gmTitle').textContent+=' · 👥 Joueur '+(GM.duelS==null?1:2);
   if(!await mic($('errGm')))return;resetChroma();NS.hist=[];startLoop(gmTick,0);
 }
-function gmHelp(cur){const S=GM.S;$('gmFbL').textContent='Ta gamme sur le manche';$('gmFb').innerHTML=fretboard({fmin:S.g.fmin,fmax:S.g.fmax,dots:S.asc.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:cur!=null&&n.m===cur?'cur':n.m%12===S.st.root?'root':'todo'}))});}
+function gmHelp(cur){const S=GM.S;$('gmFbL').textContent='Ta gamme sur le manche';gmFbSet({fmin:S.g.fmin,fmax:S.g.fmax,dots:S.asc.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:cur!=null&&n.m===cur?'cur':n.m%12===S.st.root?'root':'todo'}))});}
 /* une « nouvelle note jouée » : une note stable, différente de la précédente, ou la même rejouée (nouvelle attaque) */
 function gmHear(ts,db){
   // le détecteur précis signale chaque nouvelle attaque (même la même note rejouée) : on repart de zéro pour lire la hauteur
-  if(A.onQ&&A.onQ.length){A.onQ=[];GM.onset=ts;NS.hist=[];}
+  if(A.onQ&&A.onQ.length){for(const o of A.onQ){if(o.t-(GM.lastOnT||0)>0.12){GM.lastOnT=o.t;GM.onset=ts;NS.hist=[];}}A.onQ=[];}
   strumCheck(db,ts);const d=hearNote(db);if(!d)return null;
   const fresh=(GM.onset||0)>GM.lastEv||A.lastStrum>GM.lastEv+30;
   if(d.midi!==GM.lastMidi||fresh){GM.lastMidi=d.midi;GM.lastEv=ts;GM.heard=d.midi;GM.heardT=ts;return d.midi;}return null;}
@@ -3810,6 +3815,7 @@ function gmTick(ts){
   if(calStep()){gmMsg('🤫 Ne joue pas… je mesure le bruit','#4fa3ff');gmDraw(ts,true);return;}
   if(!GM.t0)GM.t0=ts;const dt=Math.min(60,ts-(GM.last||ts));GM.last=ts;
   const m=gmHear(ts,db);
+  if(GM.ghost&&performance.now()-GM.ghostT>2500){GM.ghost=null;gmFbDraw();}
   ({race:raceTick,war:warTick,inv:invTick,echo:echoTick,hunt:huntTick,sprint:sprintTick,riff:riffTick,snake:snakeTick})[GM.id](ts,dt,m);
   gmDraw(ts);
 }
@@ -3861,7 +3867,7 @@ function raceTick(ts,dt,m){
     if(m!=null&&cur.p>0.45&&noteOk({midi:m},cur.n.m)){const perfect=cur.p>0.86&&cur.p<1.04;gmHit(perfect?150:100,raceX(cur.n.s,1),raceY(1));if(perfect)gmMsg('PARFAIT !','#34c77b');
       GM.gems.shift();GM.i++;GM.travel=Math.max(GM.tmin,GM.travel*(GM.wait?0.99:0.97));}
     else if(!GM.wait&&cur.p>1.12){gmMiss(raceX(cur.n.s,1),raceY(1),'raté : '+nName(cur.n.m)+' case '+cur.n.f);GM.gems.shift();GM.i++;GM.travel=Math.min(GM.tmax,GM.travel*1.08);}
-    else if(m!=null&&GM.frozen&&!noteOk({midi:m},cur.n.m)){GM.combo=0;gmMsg('j\'entends '+nName(m)+' → joue '+nName(cur.n.m)+' case '+cur.n.f,'#f5a524');}
+    else if(m!=null&&!noteOk({midi:m},cur.n.m)&&cur.p>0.3){if(!GM.wait)GM.combo=0;gmGhost(m,cur.n);}
   }
   if(GM.i>=GM.seq.length&&!GM.gems.length)gmEnd('Vitesse max : '+Math.round(260000/GM.travel)+' km/h 🏎️');
 }
@@ -3895,10 +3901,10 @@ function warTick(ts,dt,m){
     if(boss){GM.bossDone=1;GM.foes.push({x:GM.W+30,q:[warNote(),warNote(),warNote(),warNote()],boss:1,hp:4});gmMsg('👹 LE BOSS !','#ef5350');}
     else{GM.bossDone=0;GM.foes.push({x:GM.W+20,q:[warNote()]});}}
   const f=GM.foes[0];
-  if(f){f.x-=GM.speed*(f.boss?0.55:1)*dt/1000;gmHelpOnce(f.q[0].m);
+  if(f){f.x-=GM.speed*(f.boss?0.55:1)*dt/1000;if(gmD()===0&&f.x<120){f.x=120;if(!GM.waitMsg){GM.waitMsg=1;gmMsg('⏸ Il t\'attend : joue '+nName(f.q[0].m),'#f5a524');}}else GM.waitMsg=0;gmHelpOnce(f.q[0].m);
     if(m!=null){if(m%12===f.q[0].m%12){GM.shots.push({x:70,y:GM.H-90,tx:f.x});f.q.shift();gmHit(f.boss?150:100,f.x,GM.H-95);
         if(!f.q.length){GM.foes.shift();GM.kills++;GM.speed=Math.min(80,GM.speed+GM.sInc);GM.next=ts+350;if(f.boss)gmMsg('Boss vaincu ! 🎉','#34c77b');}}
-      else if(GM.S.pcs.includes(m%12)){gmMsg('presque : '+nName(f.q[0].m)+' !','#f5a524');GM.combo=0;}}
+      else{if(gmD()>0)GM.combo=0;gmGhost(m,f.q[0]);}}
     if(f&&f.x<80){GM.lives--;gmMiss(80,GM.H-95,'Aïe ! C\'était '+nName(f.q[0].m));GM.miss+=f.q.length-1;GM.foes.shift();GM.next=ts+800;if(GM.lives<=0)gmEnd(GM.kills+' monstres éliminés ⚔️');}}
   GM.shots=GM.shots.filter(s=>{s.x+=14;return s.x<s.tx;});
 }
@@ -3917,12 +3923,15 @@ function warDraw(c,W,H,ts){
 function invInit(){Object.assign(GM,{drops:[],spd:[18,30,42][gmD()],nextD:0,made:0});}
 function invTick(ts,dt,m){
   const S=GM.S,inS=S.pcs,out=[...Array(12).keys()].filter(p=>!inS.includes(p));
-  if(ts>GM.nextD&&GM.made<40){const good=Math.random()<0.68||!out.length;const pc=good?inS[Math.floor(Math.random()*inS.length)]:out[Math.floor(Math.random()*out.length)];
+  if(ts>GM.nextD&&GM.made<40&&(gmD()>0||GM.drops.filter(d=>d.good).length<4)){const good=Math.random()<0.68||!out.length;const pc=good?inS[Math.floor(Math.random()*inS.length)]:out[Math.floor(Math.random()*out.length)];
     GM.drops.push({pc,good,x:30+Math.random()*(GM.W-60),y:30});GM.made++;GM.nextD=ts+Math.max([1700,1100,800][gmD()],[3200,2400,2000][gmD()]-GM.made*35);}
   for(const d of GM.drops)d.y+=GM.spd*dt/1000*(1+GM.made/40);
   if(m!=null){const pc=m%12;const tgt=GM.drops.filter(d=>d.good&&d.pc===pc).sort((a,b)=>b.y-a.y)[0];
     if(tgt){gmHit(100,tgt.x,tgt.y);tgt.dead=1;}
-    else if(!inS.includes(pc)){GM.lives--;gmMiss(GM.W/2,GM.H/2,'Fausse note ! '+PC_FR[pc]+' n\'est pas dans la gamme');if(GM.lives<=0)return gmEnd();}}
+    else if(!inS.includes(pc)){if(gmD()===0){gmGhost(m,null);gmMsg(PC_FR[pc]+' n\'est pas dans la gamme (pas grave en Débutant)','#b47cff');}else{GM.lives--;gmMiss(GM.W/2,GM.H/2,'Fausse note ! '+PC_FR[pc]+' n\'est pas dans la gamme');if(GM.lives<=0)return gmEnd();}}
+    else gmGhost(m,null);}
+  // Débutant : les bonnes notes s'arrêtent en bas et t'attendent
+  if(gmD()===0)for(const d of GM.drops)if(d.good&&d.y>GM.H-62)d.y=GM.H-62;
   for(const d of GM.drops){if(d.dead)continue;if(d.y>GM.H-40){d.dead=1;if(d.good){GM.lives--;gmMiss(d.x,d.y,PC_FR[d.pc]+' était dans la gamme !');if(GM.lives<=0)return gmEnd();}else{GM.score+=50;gmMsg('Intrus évité ✓','#4fa3ff');}}}
   GM.drops=GM.drops.filter(d=>!d.dead);
   if(GM.made>=40&&!GM.drops.length)gmEnd('Tu as survécu à la pluie de notes 👾');
@@ -3942,13 +3951,14 @@ function huntNew(){const op=I().open,pcs=(gmD()===0?NAT:[...Array(12).keys()]);l
   const ms=new Set();op.forEach((o,s)=>{for(let f=0;f<=12;f++)if((o+f)%12===pc)ms.add(o+f);});
   Object.assign(GM,{pc,want:[...ms].sort((a,b)=>a-b),found:[],tEnd:performance.now()+[45000,30000,20000][gmD()],round:GM.round+1});huntFb();}
 function huntFb(reveal){$('gmFbL').textContent='Les '+PC_FR[GM.pc]+' que tu as trouvés';const op=I().open,dots=[];op.forEach((o,s)=>{for(let f=0;f<=12;f++)if((o+f)%12===GM.pc){const ok=GM.found.includes(o+f);if(ok||reveal)dots.push({s,f,label:PC_FR[GM.pc],st:ok?'done':'ans'});}});
-  $('gmFb').innerHTML=fretboard({fmin:0,fmax:12,dots});}
+  gmFbSet({fmin:0,fmax:12,dots});}
 function huntTick(ts,dt,m){
   if(GM.pause){if(ts>GM.pause){GM.pause=0;if(GM.round>=10||GM.lives<=0)return gmEnd(GM.round+' notes chassées 🎯');huntNew();}return;}
   if(m!=null){if(m%12===GM.pc){if(!GM.found.includes(m)&&GM.want.includes(m)){GM.found.push(m);gmHit(100,GM.W/2,GM.H*0.55);huntFb();
         if(GM.found.length===GM.want.length){const bonus=Math.round(Math.max(0,GM.tEnd-performance.now())/100);GM.score+=bonus;gmMsg('Toutes trouvées ! +'+bonus,'#34c77b');GM.pause=ts+1600;}}
       else if(GM.found.includes(m))gmMsg('Celle-là tu l\'as déjà : cherche plus grave ou plus aigu','#f5a524');}
-    else{GM.combo=0;}}
+    else{if(gmD()>0)GM.combo=0;gmGhost(m,null);gmMsg('tu joues '+nName(m)+', cherche un '+PC_FR[GM.pc],'#b47cff');}}
+  if(gmD()===0)GM.tEnd=performance.now()+45000;
   if(performance.now()>GM.tEnd){GM.lives--;GM.miss+=GM.want.length-GM.found.length;gmMiss(GM.W/2,GM.H*0.55,'Temps écoulé ! Les voilà 👇');huntFb(true);GM.pause=ts+2600;}
 }
 function huntDraw(c,W,H,ts){
@@ -3957,7 +3967,7 @@ function huntDraw(c,W,H,ts){
   c.strokeStyle='#272b35';c.lineWidth=10;c.beginPath();c.arc(W/2,H*0.36,70,0,6.28);c.stroke();
   c.strokeStyle=left<5000?'#ef5350':'#34c77b';c.beginPath();c.arc(W/2,H*0.36,70,-1.57,-1.57+6.28*left/tot);c.stroke();
   c.fillStyle='#eef0f4';c.font='900 40px -apple-system,sans-serif';c.fillText(PC_FR[GM.pc],W/2,H*0.36-6);
-  c.font='700 13px -apple-system,sans-serif';c.fillStyle='#9aa1b0';c.fillText(Math.ceil(left/1000)+' s',W/2,H*0.36+26);
+  c.font='700 13px -apple-system,sans-serif';c.fillStyle='#9aa1b0';c.fillText(gmD()===0?'sans chrono':Math.ceil(left/1000)+' s',W/2,H*0.36+26);
   c.fillStyle='#eef0f4';c.font='700 15px -apple-system,sans-serif';c.fillText('Trouve les '+GM.want.length+' '+PC_FR[GM.pc]+' différents (du grave à l\'aigu)',W/2,H*0.66);
   GM.want.forEach((m,i)=>{const x=W/2+(i-(GM.want.length-1)/2)*44,y=H*0.79,ok=GM.found.includes(m);c.fillStyle=ok?'#34c77b':'#272b35';c.beginPath();c.arc(x,y,17,0,6.28);c.fill();
     c.fillStyle=ok?'#04210f':'#6c7383';c.font='800 11px -apple-system,sans-serif';c.fillText(ok?'✓':(i===0?'grave':i===GM.want.length-1?'aigu':'·'),x,y);});
@@ -3968,7 +3978,7 @@ function sprintInit(){const a=GM.S.asc;Object.assign(GM,{seqS:a.concat(a.slice(1
 function sprintTick(ts,dt,m){
   if(!GM.tEnd){GM.tEnd=performance.now()+60000;}
   const want=GM.seqS[GM.k%GM.seqS.length];
-  if(m!=null){if(noteOk({midi:m},want.m)){GM.k++;gmHit(10,GM.W/2,GM.H*0.45);gmHelp(GM.seqS[GM.k%GM.seqS.length].m);}else{GM.combo=0;GM.miss++;GM.shake=4;}}
+  if(m!=null){if(noteOk({midi:m},want.m)){GM.k++;gmHit(10,GM.W/2,GM.H*0.45);gmHelp(GM.seqS[GM.k%GM.seqS.length].m);}else{if(gmD()>0){GM.combo=0;GM.miss++;GM.shake=4;}gmGhost(m,want);}}
   if(performance.now()>GM.tEnd)gmEnd(GM.k+' notes justes en 60 s (≈ '+(GM.k/60).toFixed(1).replace('.',',')+' par seconde) ⏱️');
 }
 function sprintDraw(c,W,H,ts){
@@ -3993,7 +4003,8 @@ function echoTick(ts,dt,m){
   if(m==null)return;const want=GM.mot[GM.got];
   if(m%12===want.m%12){GM.got++;gmHit(50,GM.W/2+(GM.got-GM.mot.length/2)*30,GM.H*0.6);
     if(GM.got>=GM.mot.length){GM.score+=GM.len*50;GM.round++;gmMsg('Bravo ! '+GM.len+' notes ✓','#34c77b');GM.len++;GM.tries=0;GM.phase='wait';GM.nextNew=1;GM.until=ts+1300;}}
-  else{GM.tries++;gmMiss(GM.W/2,GM.H*0.6,'Raté : c\'était '+nName(want.m));gmHelp();$('gmFb').innerHTML=fretboard({fmin:GM.S.g.fmin,fmax:GM.S.g.fmax,dots:GM.mot.map((n,i)=>({s:n.s,f:n.f,label:i+1,st:'ans'}))});
+  else if(gmD()===0){gmGhost(m,want);gmMsg('pas celle-là (tu joues '+nName(m)+') : réessaie','#b47cff');}
+  else{GM.tries++;gmMiss(GM.W/2,GM.H*0.6,'Raté : c\'était '+nName(want.m));gmHelp();gmFbSet({fmin:GM.S.g.fmin,fmax:GM.S.g.fmax,dots:GM.mot.map((n,i)=>({s:n.s,f:n.f,label:i+1,st:'ans'}))});
     if(GM.tries>=2){GM.lives--;GM.tries=0;if(GM.lives<=0)return gmEnd('Ta plus longue mélodie : '+(GM.len-1)+' notes 🔁');GM.phase='wait';GM.nextNew=1;GM.until=ts+1800;}
     else{GM.got=0;GM.phase='wait';GM.nextNew=0;GM.until=ts+1500;}}
 }
@@ -4006,6 +4017,22 @@ function echoDraw(c,W,H,ts){
     if(i<GM.got){c.fillStyle='#04210f';c.font='800 10px -apple-system,sans-serif';c.fillText(nName(n.m),x,y);}});
   c.fillStyle='#9aa1b0';c.font='600 13px -apple-system,sans-serif';c.fillText('Manche '+(GM.round+1)+' · '+GM.len+' notes',W/2,H-16);
 }
+
+/* ====================== V6.3 — LE « FANTÔME » : où tu as joué à la place ======================
+   Une même note existe à plusieurs endroits du manche : on prend celle qui est la plus proche de la case visée
+   (c'est presque toujours là que tes doigts sont tombés). Elle s'affiche en violet, avec un conseil. Ça ne compte jamais comme une faute en Débutant. */
+function ghostOf(m,t){const op=I().open;let best=null,bc=1e9;op.forEach((o,s)=>{const f=m-o;if(f<0||f>17)return;const c=t?Math.abs(s-t.s)*2.2+Math.abs(f-t.f):f;if(c<bc){bc=c;best={s,f,m};}});return best;}
+function ghostHint(g,t){if(!g||!t)return '';
+  if(g.s===t.s){const d=t.f-g.f;if(!d)return '';return Math.abs(d)+' case'+(Math.abs(d)>1?'s':'')+(d>0?' plus loin (vers le corps)':' en arrière (vers la tête)');}
+  if(g.f===t.f)return 'bonne case, mais tu es sur la corde '+strFull(g.s)+' → corde '+strFull(t.s);
+  return 'vise corde '+strFull(t.s)+', case '+t.f;}
+function ghostDots(dots,g){if(!g)return dots;return dots.filter(d=>!(d.s===g.s&&d.f===g.f)).concat([{s:g.s,f:g.f,label:nName(g.m),st:'ghost'}]);}
+function fbWithGhost(o,g){if(!g)return fretboard(o);return fretboard(Object.assign({},o,{fmin:Math.min(o.fmin,Math.max(0,g.f-1)),fmax:Math.max(o.fmax,g.f+1),dots:ghostDots(o.dots||[],g)}));}
+/* jeux : tout affichage du manche passe par ici, pour pouvoir y ajouter le fantôme */
+function gmFbSet(o){GM.fbO=o;gmFbDraw();}
+function gmFbDraw(){if(!GM.fbO)return;const g=GM.ghost&&performance.now()-GM.ghostT<2500?GM.ghost:null;$('gmFb').innerHTML=fbWithGhost(GM.fbO,g);}
+function gmGhost(m,t){const g=ghostOf(m,t);GM.ghost=g;GM.ghostT=performance.now();gmFbDraw();const h=ghostHint(g,t);
+  gmMsg('tu joues '+nName(m)+(h?' : '+h:''),'#b47cff');}
 
 /* ====================== V6.2 — LE MANCHE POUR DÉBUTANT ======================
    Une note à la fois : 1) tu REGARDES où elle est partout sur le manche (avec les astuces), 2) tu la TROUVES case par case
@@ -4031,7 +4058,7 @@ function fblFb(extra){const P=FBL.pos;const dots=P.map((p,k)=>{let st='todo';if(
     else{const q=FBL.quiz[FBL.qi];st=FBL.done.includes(k)?'done':'todo';if(q&&p.s===q.s)st=FBL.done.includes(k)?'done':'todo';}
     return {s:p.s,f:p.f,label:PC_FR[FBL.pc],st};});
   const hl=FBL.step===2&&FBL.quiz[FBL.qi]?FBL.quiz[FBL.qi].s:null;
-  $('fblFb').innerHTML=fretboard({fmin:0,fmax:12,dots:FBL.step===2?dots.filter(d=>FBL.done.includes(FBL.pos.findIndex(p=>p.s===d.s&&p.f===d.f))):dots,hl});}
+  $('fblFb').innerHTML=fbWithGhost({fmin:0,fmax:12,dots:FBL.step===2?dots.filter(d=>FBL.done.includes(FBL.pos.findIndex(p=>p.s===d.s&&p.f===d.f))):dots,hl},performance.now()-(FBL.ghostT||0)<2500?FBL.ghost:null);}
 function fblShow(){
   const pc=FBL.pc,n=FBL.pos.length;$('fblTitle').textContent='Tous les '+PC_FR[pc];
   $('fblSteps').innerHTML=['👀 Regarde','🎯 Trouve-les','🧠 Quiz'].map((t,i)=>`<span class="pill" style="${i===FBL.step?'background:var(--acc);color:#1a1200;font-weight:800':''}">${t}</span>`).join(' ');
@@ -4046,7 +4073,7 @@ function fblShow(){
 $('fblGo').onclick=async()=>{FBL.step=1;FBL.i=0;FBL.done=[];fblShow();if(!await mic($('errFbl')))return;resetChroma();NS.hist=[];startLoop(fblTick,0);};
 $('fblEar').onclick=()=>{const p=FBL.step===1?FBL.pos[FBL.i]:FBL.pos[0];playNotes([p.m]);};
 $('fblSkip').onclick=()=>{if(FBL.step===1){FBL.done.push(FBL.i);fblNext();}else if(FBL.step===2){FBL.qi++;fblQNext();}};
-function fblNext(){FBL.i++;if(FBL.i>=FBL.pos.length){ding();FBL.step=2;FBL.done=[];
+function fblNext(){FBL.ghost=null;FBL.i++;if(FBL.i>=FBL.pos.length){ding();FBL.step=2;FBL.done=[];
     const strs=[...new Set(FBL.pos.map(p=>p.s))];const q=[];for(let k=0;k<5;k++)q.push({s:strs[Math.floor(Math.random()*strs.length)]});for(let k=1;k<q.length;k++)if(q[k].s===q[k-1].s)q[k].s=strs[(strs.indexOf(q[k].s)+1)%strs.length];
     FBL.quiz=q;FBL.qi=0;FBL.qok=0;$('fblStatus').textContent='🎉 Tu les as tous trouvés ! Maintenant le quiz.';$('fblStatus').style.color='var(--ok)';}
   fblShow();}
@@ -4057,16 +4084,16 @@ function fblQNext(){if(FBL.qi>=FBL.quiz.length){stopLoops();const st=FBL.qok>=5?
 function fblTick(ts){
   const db=levelDb();meter($('fblMeter'),db);if(FBL.step>2)return;
   if(calStep()){$('fblStatus').textContent='🤫 Ne joue pas… je mesure le bruit';$('fblStatus').style.color='var(--blue)';return;}
-  if(A.onQ&&A.onQ.length){A.onQ=[];FBL.on=ts;NS.hist=[];}
+  if(A.onQ&&A.onQ.length){for(const o of A.onQ){if(o.t-(FBL.lastOnT||0)>0.12){FBL.lastOnT=o.t;FBL.on=ts;NS.hist=[];}}A.onQ=[];}
   const d=hearNote(db);if(!d)return;const fresh=(FBL.on||0)>FBL.lastEv;if(d.midi===FBL.lastMidi&&!fresh)return;FBL.lastMidi=d.midi;FBL.lastEv=ts;
   if(FBL.step===1){const p=FBL.pos[FBL.i];
     if(d.midi===p.m||(Math.abs(d.midi-p.m)===12&&noteSm[p.m]>0.3)){FBL.done.push(FBL.i);ding();$('fblStatus').textContent='✓ Bien joué !';$('fblStatus').style.color='var(--ok)';fblNext();}
-    else{$('fblStatus').textContent='J\'entends '+nName(d.midi)+(d.midi%12===FBL.pc?' : c\'est bien un '+PC_FR[FBL.pc]+', mais pas celui-là (plus '+(d.midi<p.m?'aigu':'grave')+')':' — cherche le '+PC_FR[FBL.pc]+' orange');$('fblStatus').style.color='var(--ko)';}}
+    else{FBL.ghost=ghostOf(d.midi,p);FBL.ghostT=performance.now();fblFb();$('fblStatus').textContent='Tu joues '+nName(d.midi)+' (en violet)'+(d.midi%12===FBL.pc?' : c\'est bien un '+PC_FR[FBL.pc]+', mais pas celui-là (plus '+(d.midi<p.m?'aigu':'grave')+')':' — cherche le '+PC_FR[FBL.pc]+' orange');$('fblStatus').style.color='var(--ko)';}}
   else if(FBL.step===2){const q=FBL.quiz[FBL.qi],ok=FBL.pos.filter(p=>p.s===q.s);
     const hit=ok.find(p=>p.m===d.midi);
     if(hit){FBL.qok++;FBL.done.push(FBL.pos.indexOf(hit));ding();$('fblStatus').textContent='✓ Oui ! case '+hit.f;$('fblStatus').style.color='var(--ok)';FBL.qi++;fblQNext();}
-    else if(d.midi%12===FBL.pc){$('fblStatus').textContent='C\'est un '+PC_FR[FBL.pc]+'… mais pas sur la bonne corde (la surlignée) 😉';$('fblStatus').style.color='var(--acc)';}
-    else{$('fblStatus').textContent='J\'entends '+nName(d.midi)+', pas un '+PC_FR[FBL.pc];$('fblStatus').style.color='var(--ko)';}}
+    else if(d.midi%12===FBL.pc){FBL.ghost=ghostOf(d.midi,{s:q.s,f:ok[0]?ok[0].f:0});FBL.ghostT=performance.now();fblFb();$('fblStatus').textContent='C\'est un '+PC_FR[FBL.pc]+'… mais pas sur la bonne corde (la surlignée) 😉';$('fblStatus').style.color='var(--acc)';}
+    else{FBL.ghost=ghostOf(d.midi,{s:q.s,f:ok[0]?ok[0].f:0});FBL.ghostT=performance.now();fblFb();$('fblStatus').textContent='J\'entends '+nName(d.midi)+' (en violet), pas un '+PC_FR[FBL.pc];$('fblStatus').style.color='var(--ko)';}}
 }
 
 /* ====================== 🎸 RIFF HERO : des riffs qui défilent sur la route, au rythme ====================== */
@@ -4094,31 +4121,40 @@ function riffInit(){const r=GM.riff||RIFFS[0],b=riffBuild(r),sp=[0.65,0.85,1][gm
   Object.assign(GM,{rb:b,bpmR:Math.round(r.bpm*sp),travel:[3.2,2.4,1.8][gmD()],win:[0.3,0.22,0.16][gmD()],t0:0,nextClick:0,j:0,lives:99});GM.beatR=60/GM.bpmR;
   b.notes.forEach(n=>{n.th=null;n.res=null;});}
 function riffTick(ts,dt,m){
-  const now=A.ctx.currentTime;if(!GM.rt0){drumInit();GM.rt0=now+0.6;GM.nextClick=GM.rt0;}
-  const ci=4*GM.beatR,end=GM.rt0+ci+GM.rb.len*GM.beatR+1;
-  while(GM.nextClick<now+0.15&&GM.nextClick<end-1){const k=Math.round((GM.nextClick-GM.rt0)/GM.beatR);metroSound(GM.nextClick,k<4?2:(k%4===0?1:0));GM.nextClick+=GM.beatR;}
-  for(const n of GM.rb.notes)n.th=GM.rt0+ci+n.t*GM.beatR;
-  const cur=GM.rb.notes.find(n=>n.res==null);if(cur&&GM.helpM!==cur.m){GM.helpM=cur.m;}
-  if(m!=null){const ta=now-0.09;let best=null;for(const n of GM.rb.notes){if(n.res!=null)continue;const d=ta-n.th;if(Math.abs(d)<=GM.win&&noteOk({midi:m},n.m)&&(!best||Math.abs(d)<Math.abs(best.d)))best={n,d};if(n.th>ta+GM.win)break;}
-    if(best){best.n.res=Math.abs(best.d)<0.1?2:1;const x=raceX(best.n.s,1),y=raceY(1);gmHit(best.n.res===2?150:100,x,y);if(best.n.res===2&&GM.combo%4===0)gmMsg('PARFAIT !','#34c77b');}}
-  for(const n of GM.rb.notes)if(n.res==null&&now-0.09>n.th+GM.win){n.res=0;gmMiss(raceX(n.s,1),raceY(1));}
-  if(now>end)gmEnd(GM.riff.fr+' · '+GM.bpmR+' BPM 🎸');
+  const real=A.ctx.currentTime,wait=gmD()===0;
+  if(!GM.rt0){drumInit();GM.rt0=real+0.6;GM.nextClick=GM.rt0;GM.vt=real;GM.lastReal=real;}
+  // en Débutant, le temps du riff s'arrête quand une note arrive sur la ligne : la route t'attend
+  const ci=(wait?2:4)*GM.beatR;for(const n of GM.rb.notes)n.th=GM.rt0+ci+n.t*GM.beatR;
+  const cur=GM.rb.notes.find(n=>n.res==null);
+  const frozen=wait&&cur&&GM.vt>=cur.th;if(!frozen)GM.vt+=real-GM.lastReal;GM.lastReal=real;GM.frozen=frozen;
+  const now=wait?GM.vt:real,end=GM.rt0+ci+GM.rb.len*GM.beatR+1;
+  if(!wait)while(GM.nextClick<real+0.15&&GM.nextClick<end-1){const k=Math.round((GM.nextClick-GM.rt0)/GM.beatR);metroSound(GM.nextClick,k<4?2:(k%4===0?1:0));GM.nextClick+=GM.beatR;}
+  if(cur&&GM.helpM!==cur.m){GM.helpM=cur.m;if(GM.fbO){GM.fbO.dots=GM.fbO.dots.map(d=>Object.assign({},d,{st:d.s===cur.s&&d.f===cur.f?'cur':'todo'}));gmFbDraw();}}
+  if(m!=null){
+    if(wait){if(cur&&noteOk({midi:m},cur.m)){cur.res=2;gmHit(100,raceX(cur.s,1),raceY(1));}
+      else if(cur&&cur.th-GM.vt<1.2)gmGhost(m,cur);}
+    else{const ta=now-0.09;let best=null;for(const n of GM.rb.notes){if(n.res!=null)continue;const d=ta-n.th;if(Math.abs(d)<=GM.win&&noteOk({midi:m},n.m)&&(!best||Math.abs(d)<Math.abs(best.d)))best={n,d};if(n.th>ta+GM.win)break;}
+      if(best){best.n.res=Math.abs(best.d)<0.1?2:1;gmHit(best.n.res===2?150:100,raceX(best.n.s,1),raceY(1));if(best.n.res===2&&GM.combo%4===0)gmMsg('PARFAIT !','#34c77b');}
+      else if(cur)gmGhost(m,cur);}}
+  if(!wait)for(const n of GM.rb.notes)if(n.res==null&&now-0.09>n.th+GM.win){n.res=0;gmMiss(raceX(n.s,1),raceY(1));}
+  if(wait?!cur:real>end)gmEnd(GM.riff.fr+(wait?' · mode Débutant (ça t\'attend)':' · '+GM.bpmR+' BPM')+' 🎸');
 }
 function riffDraw(c,W,H,ts){
-  const n=I().open.length,now=A.ctx?A.ctx.currentTime:0;c.fillStyle='#14161c';c.fillRect(0,0,W,H);
+  const n=I().open.length,wait=gmD()===0,now=wait&&GM.vt?GM.vt:(A.ctx?A.ctx.currentTime:0);c.fillStyle='#14161c';c.fillRect(0,0,W,H);
   c.fillStyle='#1d2130';c.beginPath();c.moveTo(raceX(0,0)-14,raceY(0));c.lineTo(raceX(n-1,0)+14,raceY(0));c.lineTo(raceX(n-1,1.08)+30,raceY(1.08));c.lineTo(raceX(0,1.08)-30,raceY(1.08));c.closePath();c.fill();
   // lignes de temps qui défilent (une par temps)
-  if(GM.rt0){const ci=4*GM.beatR;for(let k=-4;k<GM.rb.len+1;k++){const tb=GM.rt0+ci+k*GM.beatR,p=1-(tb-now)/GM.travel;if(p<0||p>1.1)continue;c.strokeStyle=k%4===0?'#5a6070':'#2e333e';c.lineWidth=k%4===0?2:1;c.beginPath();c.moveTo(raceX(0,p)-12,raceY(p));c.lineTo(raceX(n-1,p)+12,raceY(p));c.stroke();}}
+  if(GM.rt0){const ci=(wait?2:4)*GM.beatR;for(let k=-4;k<GM.rb.len+1;k++){const tb=GM.rt0+ci+k*GM.beatR,p=1-(tb-now)/GM.travel;if(p<0||p>1.1)continue;c.strokeStyle=k%4===0?'#5a6070':'#2e333e';c.lineWidth=k%4===0?2:1;c.beginPath();c.moveTo(raceX(0,p)-12,raceY(p));c.lineTo(raceX(n-1,p)+12,raceY(p));c.stroke();}}
   for(let s=0;s<n;s++){c.strokeStyle='#5a6070';c.lineWidth=1+(n-1-s)*0.25;c.beginPath();c.moveTo(raceX(s,0),raceY(0));c.lineTo(raceX(s,1.08),raceY(1.08));c.stroke();}
   c.strokeStyle='#f5a524';c.lineWidth=4;c.beginPath();c.moveTo(raceX(0,1)-24,raceY(1));c.lineTo(raceX(n-1,1)+24,raceY(1));c.stroke();
   c.font='700 11px -apple-system,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#9aa1b0';for(let s=0;s<n;s++)c.fillText(I().strNames[s],raceX(s,1),raceY(1)+14);
-  if(GM.rt0){const ci=4*GM.beatR;if(now<GM.rt0+ci){c.fillStyle='#f5a524';c.font='900 54px -apple-system,sans-serif';c.fillText(Math.max(1,4-Math.floor((now-GM.rt0)/GM.beatR)),W/2,H*0.4);}
+  if(GM.rt0){const ci=(wait?2:4)*GM.beatR;if(!wait&&now<GM.rt0+ci){c.fillStyle='#f5a524';c.font='900 54px -apple-system,sans-serif';c.fillText(Math.max(1,4-Math.floor((now-GM.rt0)/GM.beatR)),W/2,H*0.4);}
     GM.rb.notes.slice().reverse().forEach(g=>{const p=1-(g.th-now)/GM.travel;if(p<-0.02||p>1.15||g.res>0)return;const x=raceX(g.s,Math.min(1.12,p)),y=raceY(Math.min(1.12,p)),r=7+Math.max(0,p)*15;
       // longueur de la note = petite traîne
       const p2=1-(g.th+g.d*GM.beatR*0.8-now)/GM.travel;if(p2<p){c.strokeStyle='#4fa3ff55';c.lineWidth=r*0.7;c.beginPath();c.moveTo(x,y);c.lineTo(raceX(g.s,Math.max(0,p2)),raceY(Math.max(0,p2)));c.stroke();}
       c.fillStyle=g.res===0?'#ef5350':Math.abs(p-1)<0.12?'#f5a524':'#4fa3ff';c.beginPath();c.arc(x,y,r,0,6.28);c.fill();
       c.fillStyle='#14161c';c.font='800 '+Math.round(r*1.05)+'px -apple-system,sans-serif';c.fillText(g.f,x,y+1);});}
-  c.fillStyle='#9aa1b0';c.font='600 12px -apple-system,sans-serif';c.textAlign='left';c.fillText(GM.bpmR+' BPM',10,46);c.textAlign='right';c.fillText(GM.riff?GM.riff.fr:'',W-10,46);
+  if(GM.frozen){c.fillStyle='#f5a524';c.font='800 14px -apple-system,sans-serif';c.textAlign='center';c.fillText('⏸ Je t\'attends : joue la note orange',W/2,raceY(1)-30);}
+  c.fillStyle='#9aa1b0';c.font='600 12px -apple-system,sans-serif';c.textAlign='left';c.fillText(wait?'🐢 ça t\'attend':GM.bpmR+' BPM',10,46);c.textAlign='right';c.fillText(GM.riff?GM.riff.fr:'',W-10,46);
 }
 
 /* ====================== 🐍 LE SERPENT DU MANCHE ====================== */
@@ -4128,6 +4164,13 @@ function snakeInit(){const N=13;Object.assign(GM,{N,sn:[{x:6,y:6},{x:5,y:6},{x:4
 const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];// → ↓ ← ↑
 function snakeApple(){let a;do{a={x:Math.floor(Math.random()*GM.N),y:Math.floor(Math.random()*GM.N)};}while(GM.sn.some(p=>p.x===a.x&&p.y===a.y));GM.apple=a;}
 function snakeTick(ts,dt,m){
+  if(gmD()===0){if(m==null)return;const k=GM.map.indexOf(m%12);
+    if(k<0){gmGhost(m,null);gmMsg('tu joues '+nName(m)+' : joue '+GM.map.map(p=>PC_FR[p]).join(', '),'#b47cff');return;}
+    const h=GM.sn[0],N=GM.N,nh={x:(h.x+DIRS[k][0]+N)%N,y:(h.y+DIRS[k][1]+N)%N};
+    if(GM.sn.slice(0,-1).some(p=>p.x===nh.x&&p.y===nh.y)){gmMsg('Bloqué ! prends une autre direction','#f5a524');return;}
+    GM.dir=GM.ndir=k;GM.sn.unshift(nh);
+    if(nh.x===GM.apple.x&&nh.y===GM.apple.y){gmHit(100,0,0);GM.maxLen=Math.max(GM.maxLen||0,GM.sn.length);snakeApple();if(GM.hits>=15)gmEnd('15 pommes mangées 🐍');}else GM.sn.pop();
+    return;}
   if(m!=null){const k=GM.map.indexOf(m%12);if(k>=0&&(k+2)%4!==GM.dir){GM.ndir=k;gmMsg(['→','↓','←','↑'][k],'#4fa3ff');}}
   GM.acc+=dt;if(GM.acc<GM.step)return;GM.acc=0;GM.dir=GM.ndir;
   const h=GM.sn[0],nh={x:h.x+DIRS[GM.dir][0],y:h.y+DIRS[GM.dir][1]};
