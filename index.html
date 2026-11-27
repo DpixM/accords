@@ -123,7 +123,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <!-- CHOIX INSTRUMENT -->
 <div id="tapOv" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,11,15,.92);align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:30px">🎤<br>Touche l'écran<br>pour activer le micro</div>
 <section class="screen" id="s-pick">
-  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.1</span></header>
+  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.2</span></header>
   <div class="pick">
     <button data-inst="guitar">🎸 Guitare<small>6 cordes · Mi La Ré Sol Si Mi</small></button>
     <button data-inst="uke">🪕 Ukulélé<small>4 cordes · Sol Do Mi La</small></button>
@@ -132,9 +132,10 @@ details.grp:not([open])>summary::after{content:' ▸';}
 
 <!-- HUB -->
 <section class="screen" id="s-hub">
-  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.1</span><button class="pill" id="switchInst">Changer</button></header>
+  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.2</span><button class="pill" id="switchInst">Changer</button></header>
   <button class="tile" data-go="session" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">📅</span><div><b>Séance du jour</b><span id="hubStreak">10–15 min, je te guide étape par étape</span></div></button>
   <button class="tile" id="hubBk" style="display:none;border:1px dashed #4fa3ff"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><span id="hubBkTxt"></span></div></button>
+  <button class="tile" data-go="adv" style="background:linear-gradient(135deg,#1c2a4a,#1e2129);border:1px solid #2f4f8a"><span class="ic">🏰</span><div><b>Aventure <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>4 mondes, 24 niveaux, des étoiles et des boss</span></div></button>
   <details class="grp" data-g="play" open><summary>🎸 Jouer</summary>
     <button class="tile" data-go="practiceSetup"><span class="ic">🎯</span><div><b>Accords – entraînement</b><span>Tu joues, ça passe au suivant quand c'est bon</span></div></button>
     <button class="tile" data-go="chronoSetup"><span class="ic">⏱️</span><div><b>Accords – chrono</b><span>Métronome, ça défile tout seul, score à la fin</span></div></button>
@@ -144,6 +145,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
     <button class="tile" data-go="revision"><span class="ic">🧠</span><div><b>Révision</b><span>Je te refais bosser ce que tu rates ou ce qui est lent</span></div></button>
   </details>
   <details class="grp" data-g="learn" open><summary>📚 Apprendre</summary>
+    <button class="tile" data-go="fblList" style="border:1px solid #5a4214"><span class="ic">🧭</span><div><b>Le manche, pas à pas <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Tous les Mi, tous les La… une note à la fois, pour vrai débutant</span></div></button>
     <button class="tile" data-go="maSetup"><span class="ic">🗺️</span><div><b>Le manche</b><span>Trouve les notes + carte du manche</span></div></button>
     <button class="tile" data-go="gmSetup" style="border:1px solid #5a4214"><span class="ic">🎮</span><div><b>Jeux de gammes <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Course, combat, intrus, écho : les gammes en jouant</span></div></button>
     <button class="tile" data-go="scSetup"><span class="ic">🎼</span><div><b>Gammes</b><span>18 gammes, 5 positions, libre ou au métronome</span></div></button>
@@ -513,6 +515,8 @@ details.grp:not([open])>summary::after{content:' ▸';}
     <button class="pill" data-go="scSetup" style="margin-top:6px">🎼 Changer de gamme / position</button></div>
   <div class="card"><p class="lbl">Vitesse</p><div class="seg" id="gmDiff"><button data-v="0">🐢 Débutant</button><button data-v="1">🙂 Normal</button><button data-v="2">🔥 Rapide</button></div>
     <p class="hint" style="margin-bottom:0">🐢 Débutant : dans la course, la note t'<b>attend</b> sur la ligne jusqu'à ce que tu la trouves. Tout va plus lentement dans les autres jeux.</p></div>
+  <div id="gmDefi"></div>
+  <div class="card"><p class="lbl">Mode</p><div class="seg" id="gmDuel"><button data-v="0">🎮 Solo</button><button data-v="1">👥 Duel à 2 (on se passe l'iPhone)</button></div></div>
   <div id="gmList"></div>
   <p class="hint" style="text-align:center">Astuce : commence par la penta mineure de La, position 1. Tes records sont gardés pour chaque gamme.</p>
 </section>
@@ -526,6 +530,33 @@ details.grp:not([open])>summary::after{content:' ▸';}
   </div>
   <div class="card" id="gmRes" style="display:none;text-align:center"><div id="gmResTxt"></div>
     <button class="big" id="gmAgain">Rejouer</button><button class="big sec" data-go="gmSetup">Autre jeu</button></div>
+</section>
+<section class="screen" id="s-fblList">
+  <header><button class="back" data-go="hub">‹</button><h1>Le manche, pas à pas</h1></header>
+  <div class="card"><p class="hint" style="margin:0">Une note à la fois. Pour chaque note : 👀 tu regardes où elle est partout sur le manche, 🎯 tu la trouves case par case (l'app t'attend), 🧠 petit quiz. On commence par les notes des cordes à vide, les plus faciles.</p></div>
+  <div id="fblList"></div>
+</section>
+<section class="screen" id="s-fbl">
+  <header><button class="back" data-go="fblList">‹</button><h1 id="fblTitle">Tous les Mi</h1></header>
+  <div class="err" id="errFbl"></div>
+  <div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center" id="fblSteps"></div>
+    <div class="chordName" id="fblBig" style="font-size:56px">Mi</div>
+    <div class="fb" id="fblFb"></div>
+    <p style="font-size:15px;line-height:1.45" id="fblTxt"></p>
+    <div class="status" id="fblStatus"></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0"><button class="pill" id="fblEar">🔊 Écouter</button><button class="pill" id="fblSkip" style="display:none">⏭ Passer</button></div>
+    <button class="big" id="fblGo">🎯 J'ai regardé, je les trouve !</button>
+    <div class="meter"><i id="fblMeter"></i><b></b></div><div class="sens"><button data-sens="-1">−</button><span>Micro <b class="sensV">7</b>/10</span><button data-sens="1">+</button></div></div>
+</section>
+<section class="screen" id="s-adv">
+  <header><button class="back" data-go="hub">‹</button><h1>Aventure</h1><span class="pill" id="advStars">⭐ 0</span></header>
+  <div class="card"><p class="hint" style="margin:0">4 mondes, 24 niveaux. Chaque niveau rapporte jusqu'à ⭐⭐⭐. Au moins 1 étoile = le niveau suivant se débloque. Chaque monde finit par un 👑 boss.</p></div>
+  <div id="advMap"></div>
+</section>
+<section class="screen" id="s-riffSel">
+  <header><button class="back" data-go="gmSetup">‹</button><h1>Riff Hero</h1></header>
+  <div class="card"><p class="hint" style="margin:0">Les notes défilent sur la route <b>au rythme</b> (comme Guitar Hero) : joue chaque note quand elle touche la ligne orange. Le numéro = la case. En 🐢 Débutant, le tempo est ralenti.</p></div>
+  <div id="riffList"></div>
 </section>
 <section class="screen" id="s-session">
   <header><button class="back" data-go="hub">‹</button><h1>Séance du jour</h1><span class="pill" id="seStreak">🔥 0</span></header>
@@ -831,7 +862,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </div>
 <script>
 'use strict';
-const VERSION='v6.1';
+const VERSION='v6.2';
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ===================== DONNÉES ===================== */
@@ -997,10 +1028,14 @@ function go(name){
   if(name==='tabEdit') renderTabEdit();
   if(name==='finder') renderFinder();
   if(name==='ctrl') renderCtrl();
+  if(name==='hub'&&SESS.adv){SESS.adv=null;SESS.active=null;}
   if(name==='melSetup') renderMelSetup();
   if(name==='melCreate') renderCreate();
   if(name==='melExplore') renderExplore();
   if(name==='gmSetup') renderGmSetup();
+  if(name==='riffSel') renderRiffSel();
+  if(name==='fblList') renderFbl();
+  if(name==='adv') renderAdv();
   if((name==='session'||name==='hub')&&SESS.saved){SESS.active=null;restoreCfg();}
   if(name==='tuner') startTuner();
 }
@@ -3313,6 +3348,8 @@ function renderSession(){
 }
 /* appelé à la fin de chaque exercice : si c'est l'étape lancée depuis la séance (ou le contrôle), on la coche */
 function sessDone(kind,silent){
+  if(SESS.adv&&SESS.active===SESS.adv.id&&SESS.kind===kind){const l=SESS.adv;SESS.adv=null;SESS.active=null;restoreCfg();const st=advRecord(l,SESS.lastScore);
+    if(!silent){$('sessBarTxt').textContent=st?'⭐'.repeat(st)+' Niveau réussi !':'Pas encore… (objectif : '+l.goal+(l.kind==='om'?' changements':' %')+')';$('sessBack').textContent='Carte ›';$('sessBack').onclick=()=>{hideSessBar();go('adv');};$('sessBar').style.display='flex';}return;}
   if(!SESS.active||SESS.kind!==kind) return;
   const id=SESS.active,score=SESS.lastScore;SESS.active=null;restoreCfg();
   if(SESS.ctrl){ctrlRecord(id,score);if(!silent){const fin=!Object.keys(ctrlState().done||{}).length;$('sessBarTxt').textContent=fin?'🎉 Contrôle fini !':'✓ Épreuve terminée !';$('sessBack').textContent=fin?'Voir mon bulletin 📝':'Continuer le contrôle ›';$('sessBack').onclick=()=>{hideSessBar();go('ctrl');};$('sessBar').style.display='flex';}return;}
@@ -3439,7 +3476,7 @@ function placeNotes(mids,zone,prev){
   const op=I().open,out=[];let ps=prev?prev.s:null,pf=prev?prev.f:null;
   for(const m of mids){let best=null,bc=1e9;
     op.forEach((o,s)=>{const f=m-o;if(f<0||f>17)return;
-      let c=0;if(f===0&&zone<=3)c=0;else if(f<zone)c=(zone-f)*3;else if(f>zone+4)c=(f-zone-4)*3;
+      let c=0;if(f===0&&zone<=3)c=-0.5;else if(f<zone)c=(zone-f)*3;else if(f>zone+4)c=(f-zone-4)*3;
       if(ps!=null)c+=Math.abs(s-ps)*0.6+Math.abs(f-pf)*0.15;if(best===null||c<bc){bc=c;best={s,f,m};}});
     if(!best)return null;out.push(best);ps=best.s;pf=best.f;}
   return out;
@@ -3731,6 +3768,8 @@ const GAMES=[
  {id:'inv',ic:'👾',fr:'Les intrus',sub:'Des notes tombent : détruis celles qui sont DANS la gamme, laisse passer les intruses. Tu apprends quelles notes font partie de la gamme.'},
  {id:'echo',ic:'🔁',fr:'L\'écho',sub:'L\'app joue 2 notes de la gamme, tu les rejoues. Puis 3, puis 4… Jusqu\'où tu tiens ?'},
  {id:'hunt',ic:'🎯',fr:'La chasse aux notes',sub:'Une note est donnée (ex : Ré). Trouve-la dans TOUTES ses octaves sur le manche, du grave à l\'aigu, avant la fin du chrono. Le meilleur jeu pour connaître ton manche.'},
+ {id:'riff',ic:'🎸',fr:'Riff Hero',sub:'Comme Guitar Hero : des riffs qui défilent sur la route au rythme du métronome. 10 riffs, du rock au funk.'},
+ {id:'snake',ic:'🐍',fr:'Le serpent',sub:'Tu diriges le serpent en jouant des notes : chaque direction a sa note. Mange les pommes 🍎. En Débutant : les cordes à vide.'},
  {id:'sprint',ic:'⏱️',fr:'Le sprint',sub:'60 secondes : monte et descends la gamme le plus vite possible, sans faute. Bats ton record de notes !'},
 ];
 function gmScale(){const st=scState(),sc=SCALES[st.t],g=genScale(st.root,sc,st.pos||0);const asc=g.notes.slice(0,Math.ceil(g.notes.length/2));
@@ -3738,15 +3777,18 @@ function gmScale(){const st=scState(),sc=SCALES[st.t],g=genScale(st.root,sc,st.p
 function renderGmSetup(){
   const S=gmScale(),R=store.get('rec',{});$('gmScale').textContent=S.title;
   $('gmPrev').innerHTML=fretboard({fmin:S.g.fmin,fmax:S.g.fmax,dots:S.asc.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:n.m%12===S.st.root?'root':'todo'}))});
-  segInit('gmDiff',gmD(),v=>{cfg.gmDiff=+v;saveCfg();});
+  segInit('gmDiff',gmD(),v=>{cfg.gmDiff=+v;saveCfg();});segInit('gmDuel',cfg.gmDuel||0,v=>{cfg.gmDuel=+v;GM.duelS=null;saveCfg();});renderDefi();
   $('gmList').innerHTML=GAMES.map(g=>{const r=R['game:'+g.id+':'+S.title];return `<button class="tile" data-gm="${g.id}"><span class="ic">${g.ic}</span><div><b>${g.fr}${r?' <span style="color:var(--acc)">🏆 '+r.v+'</span>':''}</b><span>${g.sub}</span></div></button>`;}).join('');
-  $('gmList').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>startGame(b.dataset.gm));
+  $('gmList').querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{GM.defi=null;if(b.dataset.gm==='riff'){go('riffSel');return;}startGame(b.dataset.gm);});
 }
 async function startGame(id){
-  const S=gmScale();Object.assign(GM,{id,S,score:0,combo:0,best:0,hits:0,miss:0,lives:3,t0:0,last:0,parts:[],over:false,lastMidi:-1,lastEv:0,msg:'',msgT:0,shake:0});
+  const S=gmScale();Object.assign(GM,{id,S,rt0:0,helpM:null,maxLen:3,score:0,combo:0,best:0,hits:0,miss:0,lives:3,t0:0,last:0,parts:[],over:false,lastMidi:-1,lastEv:0,msg:'',msgT:0,shake:0});
   go('gm');$('gmTitle').textContent=GAMES.find(g=>g.id===id).ic+' '+GAMES.find(g=>g.id===id).fr;$('gmRes').style.display='none';$('gmPlay').style.display='';
   gmHelp();const cv=$('gmCv'),dpr=window.devicePixelRatio||1,w=cv.clientWidth||358;cv.width=w*dpr;cv.height=380*dpr;GM.W=w;GM.H=380;GM.cx=cv.getContext('2d');GM.cx.setTransform(dpr,0,0,dpr,0,0);
-  ({race:raceInit,war:warInit,inv:invInit,echo:echoInit,hunt:huntInit,sprint:sprintInit})[id]();
+  ({race:raceInit,war:warInit,inv:invInit,echo:echoInit,hunt:huntInit,sprint:sprintInit,riff:riffInit,snake:snakeInit})[id]();
+  if(id==='riff'){const ns=GM.rb.notes,fs=ns.map(n=>n.f);$('gmFb').innerHTML=fretboard({fmin:Math.max(0,Math.min(...fs)-1),fmax:Math.max(4,Math.max(...fs)+1),dots:posList(ns).list.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:'todo'}))});$('gmFbL').textContent='Les notes du riff';}
+  if(id==='snake'){const op=I().open,dots=[];GM.map.forEach((pc,k)=>{op.forEach((o,s)=>{for(let f=0;f<=5;f++)if((o+f)%12===pc)dots.push({s,f,label:['→','↓','←','↑'][k]+PC_FR[pc],st:'ans'});});});$('gmFb').innerHTML=fretboard({fmin:0,fmax:5,dots});$('gmFbL').textContent='Les notes qui dirigent le serpent';}
+  if(cfg.gmDuel)$('gmTitle').textContent+=' · 👥 Joueur '+(GM.duelS==null?1:2);
   if(!await mic($('errGm')))return;resetChroma();NS.hist=[];startLoop(gmTick,0);
 }
 function gmHelp(cur){const S=GM.S;$('gmFbL').textContent='Ta gamme sur le manche';$('gmFb').innerHTML=fretboard({fmin:S.g.fmin,fmax:S.g.fmax,dots:S.asc.map(n=>({s:n.s,f:n.f,label:nName(n.m),st:cur!=null&&n.m===cur?'cur':n.m%12===S.st.root?'root':'todo'}))});}
@@ -3768,32 +3810,39 @@ function gmTick(ts){
   if(calStep()){gmMsg('🤫 Ne joue pas… je mesure le bruit','#4fa3ff');gmDraw(ts,true);return;}
   if(!GM.t0)GM.t0=ts;const dt=Math.min(60,ts-(GM.last||ts));GM.last=ts;
   const m=gmHear(ts,db);
-  ({race:raceTick,war:warTick,inv:invTick,echo:echoTick,hunt:huntTick,sprint:sprintTick})[GM.id](ts,dt,m);
+  ({race:raceTick,war:warTick,inv:invTick,echo:echoTick,hunt:huntTick,sprint:sprintTick,riff:riffTick,snake:snakeTick})[GM.id](ts,dt,m);
   gmDraw(ts);
 }
 function gmDraw(ts,pre){
   const c=GM.cx,W=GM.W,H=GM.H;c.save();if(GM.shake>0){c.translate((Math.random()-.5)*GM.shake,(Math.random()-.5)*GM.shake);GM.shake*=0.85;if(GM.shake<0.5)GM.shake=0;}
-  ({race:raceDraw,war:warDraw,inv:invDraw,echo:echoDraw,hunt:huntDraw,sprint:sprintDraw})[GM.id](c,W,H,ts);
+  ({race:raceDraw,war:warDraw,inv:invDraw,echo:echoDraw,hunt:huntDraw,sprint:sprintDraw,riff:riffDraw,snake:snakeDraw})[GM.id](c,W,H,ts);
   for(const p of GM.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.l-=0.025;c.globalAlpha=Math.max(0,p.l);c.fillStyle=p.c;c.fillRect(p.x-2,p.y-2,4,4);}c.globalAlpha=1;GM.parts=GM.parts.filter(p=>p.l>0);
   // HUD
   c.fillStyle='rgba(20,22,28,.75)';c.fillRect(0,0,W,30);c.font='700 15px -apple-system,sans-serif';c.textBaseline='middle';
   c.fillStyle='#eef0f4';c.textAlign='left';c.fillText('⭐ '+GM.score,10,15);
   c.textAlign='center';c.fillStyle=GM.combo>=5?'#f5a524':'#9aa1b0';c.fillText(GM.combo?'combo ×'+GM.combo:'',W/2,15);
-  c.textAlign='right';c.fillStyle='#ef5350';c.fillText(GM.id==='race'||GM.id==='sprint'?'':'❤️'.repeat(Math.max(0,GM.lives)),W-10,15);
+  c.textAlign='right';c.fillStyle='#ef5350';c.fillText(GM.id==='race'||GM.id==='sprint'||GM.id==='riff'?'':'❤️'.repeat(Math.max(0,GM.lives)),W-10,15);
   const age=performance.now()-GM.msgT;if(GM.msg&&age<1400){c.globalAlpha=Math.min(1,(1400-age)/400);c.font='800 22px -apple-system,sans-serif';c.textAlign='center';c.fillStyle=GM.msgC;c.fillText(GM.msg,W/2,H*0.42);c.globalAlpha=1;}
   if(GM.heardT&&performance.now()-GM.heardT<1500){c.fillStyle='rgba(20,22,28,.7)';c.fillRect(W-96,H-26,92,22);c.fillStyle='#4fa3ff';c.font='700 12px -apple-system,sans-serif';c.textAlign='right';c.textBaseline='middle';c.fillText('j\'entends '+nName(GM.heard),W-10,H-15);}
   c.restore();
 }
 function gmEnd(extra){
   GM.over=true;stopLoops();const S=GM.S,g=GAMES.find(x=>x.id===GM.id),tot=GM.hits+GM.miss,pc=tot?Math.round(GM.hits/tot*100):0;
-  const stars=pc>=95?3:pc>=80?2:pc>=50?1:0;const rec=setRec('game:'+GM.id+':'+S.title,g.fr+' – '+S.title,GM.score,' pts');
-  evPush('game',{k:GM.id,l:g.fr+' – '+S.title,v:GM.score,pc});logAdd('ok',GM.hits);logAdd('ko',GM.miss);
+  const stars=pc>=95?3:pc>=80?2:pc>=50?1:0;const tl=GM.id==='riff'?GM.riff.fr:GM.id==='snake'||GM.id==='hunt'?'':S.title;const rk='game:'+GM.id+':'+(GM.id==='riff'?GM.riff.id:S.title);
+  const rec=cfg.gmDuel?false:setRec(rk,g.fr+(tl?' – '+tl:''),GM.score,' pts');
+  evPush('game',{k:GM.id,l:g.fr+(tl?' – '+tl:''),v:GM.score,pc});
+  if(GM.defi&&GM.defi.id===GM.id){if(GM.score>=GM.defi.target){const D=defiState();if(!D.days.includes(today())){D.days.push(today());store.set('defiG',{days:D.days.slice(-400)});}extra=(extra?extra+'<br>':'')+'🧩 <b style="color:var(--ok)">Défi du jour réussi !</b>';}else extra=(extra?extra+'<br>':'')+'🧩 Défi du jour : il fallait '+GM.defi.target+' pts. Réessaie !';}
+  $('gmAgain').textContent='Rejouer';
+  if(cfg.gmDuel){if(GM.duelS==null){GM.duelS=GM.score;extra=(extra?extra+'<br>':'')+'👥 <b>Joueur 1 : '+GM.score+' pts.</b> Passe l\'iPhone au joueur 2 !';$('gmAgain').textContent='▶ Au tour du joueur 2';}
+    else{const a=GM.duelS,b=GM.score;extra=(extra?extra+'<br>':'')+'👥 Joueur 1 : <b>'+a+'</b> · Joueur 2 : <b>'+b+'</b><br><b style="font-size:20px">'+(a===b?'🤝 Égalité !':a>b?'🏆 Le joueur 1 gagne !':'🏆 Le joueur 2 gagne !')+'</b>';GM.duelS=null;}}logAdd('ok',GM.hits);logAdd('ko',GM.miss);
   $('gmPlay').style.display='none';$('gmRes').style.display='';
   $('gmResTxt').innerHTML=`<div style="font-size:44px;letter-spacing:4px">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3-stars)}</span></div><div style="font-size:40px;font-weight:900">${GM.score} pts</div>${rec&&GM.score?'<div style="color:var(--acc);font-weight:800">🏆 Nouveau record !</div>':''}<p class="hint" style="text-align:center">${GM.hits} notes justes · ${GM.miss} ratées · meilleur combo ×${GM.best}${extra?'<br>'+extra:''}</p>`;
   ding();SESS.lastScore=pc;setTimeout(()=>sessDone('game'),50);
 }
-$('gmAgain').onclick=()=>startGame(GM.id);
-function gmD(){return cfg.gmDiff==null?0:cfg.gmDiff;}$('gmQuit').onclick=()=>{GM.over=true;stopLoops();go('gmSetup');};
+$('gmAgain').onclick=()=>{GM.defi=null;startGame(GM.id);};
+function gmD(){return cfg.gmDiff==null?0:cfg.gmDiff;}
+function renderRiffSel(){const R=store.get('rec',{});$('riffList').innerHTML=RIFFS.map(r=>{const rc=R['game:riff:'+r.id];return `<button class="tile" data-rf="${r.id}"><span class="ic">🎸</span><div><b>${esc(r.fr)}${rc?' <span style="color:var(--acc)">🏆 '+rc.v+'</span>':''}</b><span>${esc(r.st)} · ${r.bpm} BPM · ${['facile','moyen','dur'][r.lv]}</span></div></button>`;}).join('');
+  $('riffList').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{GM.riff=RIFFS.find(x=>x.id===b.dataset.rf);GM.defi=null;startGame('riff');});}$('gmQuit').onclick=()=>{GM.over=true;stopLoops();go('gmSetup');};
 $('gmCv').onclick=()=>{if(GM.id==='echo'&&GM.phase==='play'&&!GM.over){GM.got=0;echoPlay();}};
 $('gmHelpT').onclick=()=>{const f=$('gmFb');f.style.display=f.style.display==='none'?'':'none';};
 
@@ -3818,7 +3867,7 @@ function raceTick(ts,dt,m){
 }
 function gmHelpOnce(m){if(GM.helpM!==m){GM.helpM=m;gmHelp(m);}}
 function raceY(p){return 40+Math.pow(p,1.6)*(GM.H-110);}
-function raceX(s,p){const n=I().open.length,W=GM.W,top=W*0.18,bot=W*0.86,w=top+(bot-top)*Math.pow(p,1.6),k=s/(n-1)-0.5;return W/2+k*w*0.9;}
+function raceX(s,p){const n=I().open.length,W=GM.W,top=W*0.18,bot=W*0.86,w=top+(bot-top)*Math.pow(p,1.6),k=s/(n-1)-0.5;return W/2+k*w*0.8;}
 function raceDraw(c,W,H,ts){
   const n=I().open.length;c.fillStyle='#14161c';c.fillRect(0,0,W,H);
   // la route
@@ -3957,6 +4006,199 @@ function echoDraw(c,W,H,ts){
     if(i<GM.got){c.fillStyle='#04210f';c.font='800 10px -apple-system,sans-serif';c.fillText(nName(n.m),x,y);}});
   c.fillStyle='#9aa1b0';c.font='600 13px -apple-system,sans-serif';c.fillText('Manche '+(GM.round+1)+' · '+GM.len+' notes',W/2,H-16);
 }
+
+/* ====================== V6.2 — LE MANCHE POUR DÉBUTANT ======================
+   Une note à la fois : 1) tu REGARDES où elle est partout sur le manche (avec les astuces), 2) tu la TROUVES case par case
+   (l'app t'attend), 3) petit QUIZ « joue un Mi sur la corde de Ré ». */
+const FBL_ORDER=[4,9,2,7,11,0,5]; // Mi, La, Ré, Sol, Si (cordes à vide = faciles), puis Do, Fa
+const FBL_TIPS={4:'Facile : les 2 cordes de Mi à vide (la plus grosse et la plus fine), et case 12 (le double point) sur ces mêmes cordes.',
+  9:'La corde de La à vide, et case 5 sur la grosse corde de Mi (c\'est comme ça qu\'on s\'accorde !).',
+  2:'La corde de Ré à vide, case 5 sur la corde de La, et case 10 sur le Mi grave.',
+  7:'La corde de Sol à vide, case 3 sur les deux cordes de Mi, case 5 sur la corde de Ré.',
+  11:'La corde de Si à vide, case 2 sur la corde de La, case 4 sur la corde de Sol, case 7 sur le Mi aigu.',
+  0:'Case 3 sur la corde de La, case 1 sur la corde de Si, case 8 sur les deux cordes de Mi.',
+  5:'Case 1 sur les deux cordes de Mi (juste après la tête), case 3 sur la corde de Ré, case 6 sur la corde de Si.'};
+const FBL={};
+function fblPos(pc){const op=I().open,L=[];op.forEach((o,s)=>{for(let f=0;f<=12;f++)if((o+f)%12===pc)L.push({s,f,m:o+f});});return L.sort((a,b)=>a.m-b.m||a.s-b.s);}
+function renderFbl(){
+  const P=store.get('fbl_'+cfg.inst,{});const order=cfg.inst==='guitar'?FBL_ORDER:[0,4,7,9,2,5,11];
+  $('fblList').innerHTML=order.map((pc,i)=>{const st=P[pc]||0,lock=i>0&&!P[order[i-1]];
+    return `<button class="tile" data-pc="${pc}" ${lock?'style="opacity:.45"':''}><span class="ic" style="font-size:22px;font-weight:900;width:54px">${PC_FR[pc]}</span><div><b>Tous les ${PC_FR[pc]} ${'⭐'.repeat(st)}${lock?' 🔒':''}</b><span>${lock?'Finis d\'abord les '+PC_FR[order[i-1]]:fblPos(pc).length+' endroits sur le manche (cases 0 à 12)'}</span></div></button>`;}).join('');
+  $('fblList').querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{if(b.style.opacity)return;fblOpen(+b.dataset.pc);});
+}
+function fblOpen(pc){Object.assign(FBL,{pc,pos:fblPos(pc),step:0,i:0,done:[],quiz:[],qi:0,qok:0,lastMidi:-1,lastEv:0});go('fbl');fblShow();}
+function fblFb(extra){const P=FBL.pos;const dots=P.map((p,k)=>{let st='todo';if(FBL.step===0)st='ans';else if(FBL.step===1){st=FBL.done.includes(k)?'done':k===FBL.i?'cur':'todo';}
+    else{const q=FBL.quiz[FBL.qi];st=FBL.done.includes(k)?'done':'todo';if(q&&p.s===q.s)st=FBL.done.includes(k)?'done':'todo';}
+    return {s:p.s,f:p.f,label:PC_FR[FBL.pc],st};});
+  const hl=FBL.step===2&&FBL.quiz[FBL.qi]?FBL.quiz[FBL.qi].s:null;
+  $('fblFb').innerHTML=fretboard({fmin:0,fmax:12,dots:FBL.step===2?dots.filter(d=>FBL.done.includes(FBL.pos.findIndex(p=>p.s===d.s&&p.f===d.f))):dots,hl});}
+function fblShow(){
+  const pc=FBL.pc,n=FBL.pos.length;$('fblTitle').textContent='Tous les '+PC_FR[pc];
+  $('fblSteps').innerHTML=['👀 Regarde','🎯 Trouve-les','🧠 Quiz'].map((t,i)=>`<span class="pill" style="${i===FBL.step?'background:var(--acc);color:#1a1200;font-weight:800':''}">${t}</span>`).join(' ');
+  $('fblGo').style.display=FBL.step===0?'':'none';$('fblSkip').style.display=FBL.step>0?'':'none';
+  if(FBL.step===0){$('fblBig').textContent=PC_FR[pc];$('fblTxt').innerHTML='Il y a <b>'+n+' '+PC_FR[pc]+'</b> entre la case 0 et la case 12. Les voilà tous en bleu 👇<br><br>💡 '+(cfg.inst==='guitar'?FBL_TIPS[pc]:'Regarde bien où ils sont, corde par corde.')+
+      (cfg.inst==='guitar'?'<br><br>🧭 <b>L\'astuce des octaves</b> : depuis un '+PC_FR[pc]+', descends de <b>2 cordes vers l\'aigu</b> et avance de <b>2 cases</b> → encore un '+PC_FR[pc]+' (si tu passes la corde de Si, c\'est <b>3 cases</b>).':'');
+    $('fblStatus').textContent='';}
+  else if(FBL.step===1){const p=FBL.pos[FBL.i];$('fblBig').textContent=PC_FR[pc];$('fblTxt').innerHTML='Joue le '+PC_FR[pc]+' en orange : <b>corde '+strFull(p.s)+', '+(p.f?'case '+p.f:'à vide')+'</b> ('+(FBL.i+1)+' / '+n+'). Je t\'attends.';}
+  else{const q=FBL.quiz[FBL.qi];$('fblBig').textContent=PC_FR[pc]+' ?';$('fblTxt').innerHTML='Sans regarder : joue un <b>'+PC_FR[pc]+'</b> sur la corde <b>'+strFull(q.s)+'</b> (corde surlignée). Question '+(FBL.qi+1)+' / '+FBL.quiz.length;}
+  fblFb();
+}
+$('fblGo').onclick=async()=>{FBL.step=1;FBL.i=0;FBL.done=[];fblShow();if(!await mic($('errFbl')))return;resetChroma();NS.hist=[];startLoop(fblTick,0);};
+$('fblEar').onclick=()=>{const p=FBL.step===1?FBL.pos[FBL.i]:FBL.pos[0];playNotes([p.m]);};
+$('fblSkip').onclick=()=>{if(FBL.step===1){FBL.done.push(FBL.i);fblNext();}else if(FBL.step===2){FBL.qi++;fblQNext();}};
+function fblNext(){FBL.i++;if(FBL.i>=FBL.pos.length){ding();FBL.step=2;FBL.done=[];
+    const strs=[...new Set(FBL.pos.map(p=>p.s))];const q=[];for(let k=0;k<5;k++)q.push({s:strs[Math.floor(Math.random()*strs.length)]});for(let k=1;k<q.length;k++)if(q[k].s===q[k-1].s)q[k].s=strs[(strs.indexOf(q[k].s)+1)%strs.length];
+    FBL.quiz=q;FBL.qi=0;FBL.qok=0;$('fblStatus').textContent='🎉 Tu les as tous trouvés ! Maintenant le quiz.';$('fblStatus').style.color='var(--ok)';}
+  fblShow();}
+function fblQNext(){if(FBL.qi>=FBL.quiz.length){stopLoops();const st=FBL.qok>=5?3:FBL.qok>=4?2:FBL.qok>=3?1:0;const P=store.get('fbl_'+cfg.inst,{});P[FBL.pc]=Math.max(P[FBL.pc]||0,Math.max(1,st));store.set('fbl_'+cfg.inst,P);
+    $('fblStatus').innerHTML='Quiz : '+FBL.qok+' / 5 '+'⭐'.repeat(Math.max(1,st))+'<br>Note suivante débloquée !';$('fblStatus').style.color='var(--ok)';ding();FBL.step=3;$('fblSkip').style.display='none';
+    SESS.lastScore=FBL.qok*20;setTimeout(()=>sessDone('fbl'),50);return;}
+  fblShow();}
+function fblTick(ts){
+  const db=levelDb();meter($('fblMeter'),db);if(FBL.step>2)return;
+  if(calStep()){$('fblStatus').textContent='🤫 Ne joue pas… je mesure le bruit';$('fblStatus').style.color='var(--blue)';return;}
+  if(A.onQ&&A.onQ.length){A.onQ=[];FBL.on=ts;NS.hist=[];}
+  const d=hearNote(db);if(!d)return;const fresh=(FBL.on||0)>FBL.lastEv;if(d.midi===FBL.lastMidi&&!fresh)return;FBL.lastMidi=d.midi;FBL.lastEv=ts;
+  if(FBL.step===1){const p=FBL.pos[FBL.i];
+    if(d.midi===p.m||(Math.abs(d.midi-p.m)===12&&noteSm[p.m]>0.3)){FBL.done.push(FBL.i);ding();$('fblStatus').textContent='✓ Bien joué !';$('fblStatus').style.color='var(--ok)';fblNext();}
+    else{$('fblStatus').textContent='J\'entends '+nName(d.midi)+(d.midi%12===FBL.pc?' : c\'est bien un '+PC_FR[FBL.pc]+', mais pas celui-là (plus '+(d.midi<p.m?'aigu':'grave')+')':' — cherche le '+PC_FR[FBL.pc]+' orange');$('fblStatus').style.color='var(--ko)';}}
+  else if(FBL.step===2){const q=FBL.quiz[FBL.qi],ok=FBL.pos.filter(p=>p.s===q.s);
+    const hit=ok.find(p=>p.m===d.midi);
+    if(hit){FBL.qok++;FBL.done.push(FBL.pos.indexOf(hit));ding();$('fblStatus').textContent='✓ Oui ! case '+hit.f;$('fblStatus').style.color='var(--ok)';FBL.qi++;fblQNext();}
+    else if(d.midi%12===FBL.pc){$('fblStatus').textContent='C\'est un '+PC_FR[FBL.pc]+'… mais pas sur la bonne corde (la surlignée) 😉';$('fblStatus').style.color='var(--acc)';}
+    else{$('fblStatus').textContent='J\'entends '+nName(d.midi)+', pas un '+PC_FR[FBL.pc];$('fblStatus').style.color='var(--ko)';}}
+}
+
+/* ====================== 🎸 RIFF HERO : des riffs qui défilent sur la route, au rythme ====================== */
+/* riffs ORIGINAUX (sauf Ode à la joie, domaine public). Notes : « E2/.5 » = Mi grave pendant un demi-temps, « R/.5 » = silence. z = zone du manche. */
+const RIFFS=[
+ {id:'r1',fr:'Premier riff',st:'Rock',bpm:80,z:0,lv:0,t:'E2/.5 E2/.5 G2/.5 A2/.5 E2/.5 E2/.5 B2/.5 A2/.5 E2/.5 E2/.5 G2/.5 A2/.5 B2 A2'},
+ {id:'r2',fr:'Boogie du La',st:'Blues',bpm:90,z:0,lv:0,t:'A2/.5 A2/.5 C#3/.5 E3/.5 F#3/.5 E3/.5 C#3/.5 A2/.5 D3/.5 D3/.5 F#3/.5 A3/.5 B3/.5 A3/.5 F#3/.5 D3/.5 A2/.5 A2/.5 C#3/.5 E3/.5 F#3/.5 E3/.5 C#3 A2/2'},
+ {id:'r3',fr:'Cordes à vide',st:'Échauffement',bpm:70,z:0,lv:0,t:'E2 A2 D3 G3 B3 E4 B3 G3 D3 A2 E2/2'},
+ {id:'r4',fr:'Arpèges pop',st:'Pop',bpm:76,z:0,lv:0,t:'C3/.5 E3/.5 G3/.5 C4/.5 G3/.5 E3/.5 C3 A2/.5 E3/.5 A3/.5 C4/.5 A3/.5 E3/.5 A2 F2/.5 C3/.5 F3/.5 A3/.5 F3/.5 C3/.5 G2/.5 B2/.5 D3/.5 G3/.5 D3/.5 B2/.5 C3/2'},
+ {id:'r5',fr:'Ode à la joie',st:'Classique (domaine public)',bpm:90,z:0,lv:0,t:'B3 B3 C4 D4 D4 C4 B3 A3 G3 G3 A3 B3 B3/1.5 A3/.5 A3/2 B3 B3 C4 D4 D4 C4 B3 A3 G3 G3 A3 B3 A3/1.5 G3/.5 G3/2'},
+ {id:'r6',fr:'Penta qui monte',st:'Gamme',bpm:80,z:5,lv:1,t:'A2/.5 C3/.5 D3/.5 E3/.5 G3/.5 A3/.5 C4/.5 D4/.5 E4/.5 G4/.5 A4 G4/.5 E4/.5 D4/.5 C4/.5 A3/.5 G3/.5 E3/.5 D3/.5 C3/.5 A2/2'},
+ {id:'r7',fr:'Chug metal',st:'Metal',bpm:100,z:0,lv:1,t:'E2/.5 E2/.5 E2/.5 G2/.5 E2/.5 E2/.5 Bb2/.5 A2/.5 E2/.5 E2/.5 E2/.5 G2/.5 E2/.5 E2/.5 D3/.5 C#3/.5 E2/.5 E2/.5 E2/.5 G2/.5 E2/.5 E2/.5 Bb2/.5 A2/.5 G2/.5 F#2/.5 E2/2'},
+ {id:'r8',fr:'Petit reggae',st:'Reggae',bpm:76,z:2,lv:1,t:'R/.5 D4/.5 R/.5 F#4/.5 R/.5 A4/.5 F#4 R/.5 B3/.5 R/.5 D4/.5 R/.5 G4/.5 D4 R/.5 C#4/.5 R/.5 E4/.5 R/.5 A4/.5 E4 D4/2'},
+ {id:'r9',fr:'Surf rapide',st:'Surf',bpm:110,z:5,lv:2,t:'E3/.5 E3/.5 G3/.5 G3/.5 A3/.5 A3/.5 B3/.5 B3/.5 D4/.5 D4/.5 B3/.5 B3/.5 A3/.5 A3/.5 G3/.5 G3/.5 E3/.5 E3/.5 G3/.5 A3/.5 B3/.5 A3/.5 G3/.5 E3/.5 E3/2'},
+ {id:'r10',fr:'Funk tendu',st:'Funk',bpm:90,z:5,lv:2,t:'E3/.5 R/.25 E3/.25 G3/.5 R/.5 A3/.25 A3/.25 R/.5 G3/.5 E3/.5 E3/.5 R/.25 E3/.25 D3/.5 R/.5 E3/.25 G3/.25 R/.5 A3/.5 B3/.5 E3/2'},
+];
+function riffBuild(r){
+  const raw=r.t.trim().split(/\s+/).map(x=>{const [n,d]=x.split('/');return {n,d:d?+d:1};});let t=0;const out=[],mids=[];
+  for(const x of raw){if(x.n!=='R'){out.push({t,d:x.d,m:noteMidi(x.n)});}t+=x.d;}
+  let shift=0;if(cfg.inst!=='guitar'){const bot=Math.min(...I().open);out.forEach(o=>{let m=o.m;while(m<bot)m+=12;while(m>bot+20)m-=12;o.m=m;});}
+  const pos=placeNotes(out.map(o=>o.m),cfg.inst==='guitar'?r.z:0,null)||[];out.forEach((o,i)=>{if(pos[i]){o.s=pos[i].s;o.f=pos[i].f;}});
+  return {notes:out.filter(o=>o.s!=null),len:t};
+}
+function riffInit(){const r=GM.riff||RIFFS[0],b=riffBuild(r),sp=[0.65,0.85,1][gmD()];
+  Object.assign(GM,{rb:b,bpmR:Math.round(r.bpm*sp),travel:[3.2,2.4,1.8][gmD()],win:[0.3,0.22,0.16][gmD()],t0:0,nextClick:0,j:0,lives:99});GM.beatR=60/GM.bpmR;
+  b.notes.forEach(n=>{n.th=null;n.res=null;});}
+function riffTick(ts,dt,m){
+  const now=A.ctx.currentTime;if(!GM.rt0){drumInit();GM.rt0=now+0.6;GM.nextClick=GM.rt0;}
+  const ci=4*GM.beatR,end=GM.rt0+ci+GM.rb.len*GM.beatR+1;
+  while(GM.nextClick<now+0.15&&GM.nextClick<end-1){const k=Math.round((GM.nextClick-GM.rt0)/GM.beatR);metroSound(GM.nextClick,k<4?2:(k%4===0?1:0));GM.nextClick+=GM.beatR;}
+  for(const n of GM.rb.notes)n.th=GM.rt0+ci+n.t*GM.beatR;
+  const cur=GM.rb.notes.find(n=>n.res==null);if(cur&&GM.helpM!==cur.m){GM.helpM=cur.m;}
+  if(m!=null){const ta=now-0.09;let best=null;for(const n of GM.rb.notes){if(n.res!=null)continue;const d=ta-n.th;if(Math.abs(d)<=GM.win&&noteOk({midi:m},n.m)&&(!best||Math.abs(d)<Math.abs(best.d)))best={n,d};if(n.th>ta+GM.win)break;}
+    if(best){best.n.res=Math.abs(best.d)<0.1?2:1;const x=raceX(best.n.s,1),y=raceY(1);gmHit(best.n.res===2?150:100,x,y);if(best.n.res===2&&GM.combo%4===0)gmMsg('PARFAIT !','#34c77b');}}
+  for(const n of GM.rb.notes)if(n.res==null&&now-0.09>n.th+GM.win){n.res=0;gmMiss(raceX(n.s,1),raceY(1));}
+  if(now>end)gmEnd(GM.riff.fr+' · '+GM.bpmR+' BPM 🎸');
+}
+function riffDraw(c,W,H,ts){
+  const n=I().open.length,now=A.ctx?A.ctx.currentTime:0;c.fillStyle='#14161c';c.fillRect(0,0,W,H);
+  c.fillStyle='#1d2130';c.beginPath();c.moveTo(raceX(0,0)-14,raceY(0));c.lineTo(raceX(n-1,0)+14,raceY(0));c.lineTo(raceX(n-1,1.08)+30,raceY(1.08));c.lineTo(raceX(0,1.08)-30,raceY(1.08));c.closePath();c.fill();
+  // lignes de temps qui défilent (une par temps)
+  if(GM.rt0){const ci=4*GM.beatR;for(let k=-4;k<GM.rb.len+1;k++){const tb=GM.rt0+ci+k*GM.beatR,p=1-(tb-now)/GM.travel;if(p<0||p>1.1)continue;c.strokeStyle=k%4===0?'#5a6070':'#2e333e';c.lineWidth=k%4===0?2:1;c.beginPath();c.moveTo(raceX(0,p)-12,raceY(p));c.lineTo(raceX(n-1,p)+12,raceY(p));c.stroke();}}
+  for(let s=0;s<n;s++){c.strokeStyle='#5a6070';c.lineWidth=1+(n-1-s)*0.25;c.beginPath();c.moveTo(raceX(s,0),raceY(0));c.lineTo(raceX(s,1.08),raceY(1.08));c.stroke();}
+  c.strokeStyle='#f5a524';c.lineWidth=4;c.beginPath();c.moveTo(raceX(0,1)-24,raceY(1));c.lineTo(raceX(n-1,1)+24,raceY(1));c.stroke();
+  c.font='700 11px -apple-system,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#9aa1b0';for(let s=0;s<n;s++)c.fillText(I().strNames[s],raceX(s,1),raceY(1)+14);
+  if(GM.rt0){const ci=4*GM.beatR;if(now<GM.rt0+ci){c.fillStyle='#f5a524';c.font='900 54px -apple-system,sans-serif';c.fillText(Math.max(1,4-Math.floor((now-GM.rt0)/GM.beatR)),W/2,H*0.4);}
+    GM.rb.notes.slice().reverse().forEach(g=>{const p=1-(g.th-now)/GM.travel;if(p<-0.02||p>1.15||g.res>0)return;const x=raceX(g.s,Math.min(1.12,p)),y=raceY(Math.min(1.12,p)),r=7+Math.max(0,p)*15;
+      // longueur de la note = petite traîne
+      const p2=1-(g.th+g.d*GM.beatR*0.8-now)/GM.travel;if(p2<p){c.strokeStyle='#4fa3ff55';c.lineWidth=r*0.7;c.beginPath();c.moveTo(x,y);c.lineTo(raceX(g.s,Math.max(0,p2)),raceY(Math.max(0,p2)));c.stroke();}
+      c.fillStyle=g.res===0?'#ef5350':Math.abs(p-1)<0.12?'#f5a524':'#4fa3ff';c.beginPath();c.arc(x,y,r,0,6.28);c.fill();
+      c.fillStyle='#14161c';c.font='800 '+Math.round(r*1.05)+'px -apple-system,sans-serif';c.fillText(g.f,x,y+1);});}
+  c.fillStyle='#9aa1b0';c.font='600 12px -apple-system,sans-serif';c.textAlign='left';c.fillText(GM.bpmR+' BPM',10,46);c.textAlign='right';c.fillText(GM.riff?GM.riff.fr:'',W-10,46);
+}
+
+/* ====================== 🐍 LE SERPENT DU MANCHE ====================== */
+function snakeSets(){const d=gmD();if(d===0)return cfg.inst==='guitar'?[4,9,2,7]:[7,0,4,9];if(d===1){const p=GM.S.pcs;return [p[0],p[1%p.length],p[2%p.length],p[3%p.length]];}
+  const L=NAT.slice().sort(()=>Math.random()-.5);return L.slice(0,4);}
+function snakeInit(){const N=13;Object.assign(GM,{N,sn:[{x:6,y:6},{x:5,y:6},{x:4,y:6}],dir:0,ndir:0,step:[650,480,360][gmD()],acc:0,map:snakeSets(),lives:3});snakeApple();}
+const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];// → ↓ ← ↑
+function snakeApple(){let a;do{a={x:Math.floor(Math.random()*GM.N),y:Math.floor(Math.random()*GM.N)};}while(GM.sn.some(p=>p.x===a.x&&p.y===a.y));GM.apple=a;}
+function snakeTick(ts,dt,m){
+  if(m!=null){const k=GM.map.indexOf(m%12);if(k>=0&&(k+2)%4!==GM.dir){GM.ndir=k;gmMsg(['→','↓','←','↑'][k],'#4fa3ff');}}
+  GM.acc+=dt;if(GM.acc<GM.step)return;GM.acc=0;GM.dir=GM.ndir;
+  const h=GM.sn[0],nh={x:h.x+DIRS[GM.dir][0],y:h.y+DIRS[GM.dir][1]};
+  if(nh.x<0||nh.y<0||nh.x>=GM.N||nh.y>=GM.N||GM.sn.some(p=>p.x===nh.x&&p.y===nh.y)){GM.lives--;gmMiss(GM.W/2,GM.H/2,'Boum !');if(GM.lives<=0)return gmEnd('Longueur max : '+GM.maxLen+' 🐍');
+    GM.sn=[{x:6,y:6},{x:5,y:6},{x:4,y:6}];GM.dir=GM.ndir=0;return;}
+  GM.sn.unshift(nh);
+  if(nh.x===GM.apple.x&&nh.y===GM.apple.y){gmHit(100,0,0);GM.maxLen=Math.max(GM.maxLen||0,GM.sn.length);GM.step=Math.max(220,GM.step*0.96);if(gmD()===2){GM.map=snakeSets();gmMsg('Les notes changent !','#f5a524');}snakeApple();}
+  else GM.sn.pop();
+}
+function snakeDraw(c,W,H,ts){
+  c.fillStyle='#10161a';c.fillRect(0,0,W,H);const N=GM.N,sz=Math.min((W-80)/N,(H-110)/N),ox=(W-sz*N)/2,oy=40+(H-70-sz*N)/2;
+  c.fillStyle='#172027';c.fillRect(ox,oy,sz*N,sz*N);c.strokeStyle='#2a3640';c.strokeRect(ox,oy,sz*N,sz*N);
+  c.textAlign='center';c.textBaseline='middle';c.font=Math.round(sz*0.9)+'px serif';c.fillText('🍎',ox+(GM.apple.x+0.5)*sz,oy+(GM.apple.y+0.5)*sz);
+  GM.sn.forEach((p,i)=>{c.fillStyle=i===0?'#34c77b':'#1e8f57';c.fillRect(ox+p.x*sz+1,oy+p.y*sz+1,sz-2,sz-2);});
+  const lab=(k,x,y)=>{const on=GM.ndir===k;c.fillStyle=on?'#f5a524':'#272b35';c.beginPath();c.arc(x,y,19,0,6.28);c.fill();c.fillStyle=on?'#14161c':'#eef0f4';c.font='800 13px -apple-system,sans-serif';c.fillText(PC_FR[GM.map[k]],x,y);};
+  lab(0,W-22,oy+sz*N/2);lab(1,W/2,oy+sz*N+24>H-12?H-22:oy+sz*N+24);lab(2,22,oy+sz*N/2);lab(3,W/2,oy-4<52?52:oy-4);
+}
+
+/* ====================== DÉFI DU JOUR + DUEL ====================== */
+function defiToday(){const ids=['race','war','inv','echo','hunt','sprint','riff','snake'],id=pickDay(ids,'defiG');const R=store.get('rec',{}),S=gmScale();
+  const rr=pickDay(RIFFS.filter(r=>r.lv<=1),'defiR'),r=R['game:'+id+':'+(id==='riff'?rr.id:S.title)];const base={race:1500,war:1200,inv:1500,echo:800,hunt:1500,sprint:300,riff:1500,snake:600}[id];
+  return {id,target:r?Math.round(r.v*1.05/50)*50:base};}
+function defiState(){return store.get('defiG',{days:[]});}
+function renderDefi(){const D=defiToday(),g=GAMES.find(x=>x.id===D.id),st=defiState(),done=st.days.includes(today());
+  let n=0;for(let o=0;o<400;o++){if(st.days.includes(today(o)))n++;else if(o>0)break;}
+  $('gmDefi').innerHTML=`<button class="tile" id="gmDefiGo" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">${done?'✅':'🧩'}</span><div><b>Défi du jour : ${g.ic} ${g.fr}</b><span>Objectif : <b>${D.target} pts</b>${done?' · réussi aujourd\'hui ✓':''} · série 🔥 ${n} jour${n>1?'s':''}</span></div></button>`;
+  $('gmDefiGo').onclick=()=>{GM.defi=D;if(D.id==='riff')GM.riff=pickDay(RIFFS.filter(r=>r.lv<=1),'defiR');startGame(D.id);};}
+
+/* ====================== 🏰 MODE AVENTURE ====================== */
+const ADV=[
+ {w:'🌱 Monde 1 · Les bases',lv:[
+  {id:'a1',fr:'Accorde ta guitare',kind:'tune',goal:1,run:()=>go('tuner')},
+  {id:'a2',fr:'Tous les Mi',kind:'fbl',goal:100,run:()=>fblOpen(4)},
+  {id:'a3',fr:'10 accords faciles',kind:'rev',goal:80,run:()=>startRevPracticeWith(I().chords.filter(c=>c.lv===0),10)},
+  {id:'a4',fr:'Em ↔ G en 1 minute',kind:'om',goal:15,run:()=>startOneMin('Em','G')},
+  {id:'a5',fr:'Rythme : les noires',kind:'ry',goal:80,run:()=>{RY.bpm=60;RY.bars=4;startRhythm(0);}},
+  {id:'a6',fr:'👑 Boss : Riff Hero « Cordes à vide »',kind:'game',goal:80,run:()=>{GM.riff=RIFFS[2];startGame('riff');}}]},
+ {w:'🔥 Monde 2 · Ça chauffe',lv:[
+  {id:'b1',fr:'Tous les La',kind:'fbl',goal:100,run:()=>fblOpen(9)},
+  {id:'b2',fr:'La course (penta de La)',kind:'game',goal:80,run:()=>{cfg.sc=Object.assign({},cfg.sc,{t:0,root:9,pos:0});startGame('race');}},
+  {id:'b3',fr:'Le classique à 70 BPM',kind:'ry',goal:80,run:()=>{RY.bpm=70;RY.bars=4;startRhythm(2);}},
+  {id:'b4',fr:'Le classique du Ré (décoré)',kind:'mel',goal:80,run:()=>{const m=decoMel(DECOS[0]);MEL.mel=m;MEL.ev=melBuild(m);startMel();}},
+  {id:'b5',fr:'C ↔ G en 1 minute',kind:'om',goal:20,run:()=>startOneMin('C','G')},
+  {id:'b6',fr:'👑 Boss : le combat',kind:'game',goal:70,run:()=>{cfg.sc=Object.assign({},cfg.sc,{t:0,root:9,pos:0});startGame('war');}}]},
+ {w:'🎸 Monde 3 · Musicien',lv:[
+  {id:'c1',fr:'Tous les Ré',kind:'fbl',goal:100,run:()=>fblOpen(2)},
+  {id:'c2',fr:'Riff Hero « Premier riff »',kind:'game',goal:80,run:()=>{GM.riff=RIFFS[0];startGame('riff');}},
+  {id:'c3',fr:'La chasse aux notes',kind:'game',goal:70,run:()=>startGame('hunt')},
+  {id:'c4',fr:'Pop décorée',kind:'mel',goal:80,run:()=>{const m=decoMel(DECOS[1]);MEL.mel=m;MEL.ev=melBuild(m);startMel();}},
+  {id:'c5',fr:'Rythme « Rock » à 80 BPM',kind:'ry',goal:80,run:()=>{RY.bpm=80;RY.bars=4;startRhythm(3);}},
+  {id:'c6',fr:'👑 Boss : Riff Hero « Boogie du La »',kind:'game',goal:80,run:()=>{GM.riff=RIFFS[1];startGame('riff');}}]},
+ {w:'🏆 Monde 4 · Légende',lv:[
+  {id:'d1',fr:'Tous les Sol',kind:'fbl',goal:100,run:()=>fblOpen(7)},
+  {id:'d2',fr:'Greensleeves',kind:'mel',goal:80,run:()=>{const m=MELS.find(x=>x.id==='green');MEL.mel=m;MEL.ev=melBuild(m);startMel();}},
+  {id:'d3',fr:'Les intrus',kind:'game',goal:75,run:()=>startGame('inv')},
+  {id:'d4',fr:'L\'écho',kind:'game',goal:70,run:()=>startGame('echo')},
+  {id:'d5',fr:'Am ↔ D en 1 minute',kind:'om',goal:25,run:()=>startOneMin('Am','D')},
+  {id:'d6',fr:'👑 Boss final : Riff Hero « Chug metal »',kind:'game',goal:85,run:()=>{GM.riff=RIFFS[6];startGame('riff');}}]},
+];
+function advStars(l,v){if(v==null)return 0;if(l.kind==='tune')return 3;return v>=l.goal?3:v>=l.goal*0.8?2:v>=l.goal*0.6?1:0;}
+function renderAdv(){
+  const P=store.get('adv',{});let open=true,tot=0;
+  let h='';ADV.forEach(W=>{h+=`<p class="lbl" style="margin:16px 4px 8px">${W.w}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">`;
+    W.lv.forEach((l,i)=>{const st=advStars(l,P[l.id]);tot+=st;const can=open;if(!st)open=false;
+      h+=`<button class="tile" data-adv="${l.id}" style="flex-direction:column;align-items:center;text-align:center;padding:12px 6px;margin:0;${can?'':'opacity:.4'}${l.fr.startsWith('👑')?';border:1px solid #f5a524':''}"><b style="font-size:13px">${can?'':'🔒 '}${esc(l.fr)}</b><span style="font-size:16px;margin-top:4px">${st?'⭐'.repeat(st):can?'▶':''}</span></button>`;});
+    h+='</div>';});
+  $('advMap').innerHTML=h;$('advStars').textContent='⭐ '+tot+' / '+ADV.reduce((a,W)=>a+W.lv.length*3,0);
+  $('advMap').querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{if(b.style.opacity)return;const l=ADV.flatMap(W=>W.lv).find(x=>x.id===b.dataset.adv);
+    SESS.active=l.id;SESS.kind=l.kind;SESS.ctrl=false;SESS.adv=l;SESS.lastScore=null;hideSessBar();l.run();});
+}
+function advRecord(l,score){const P=store.get('adv',{});const v=l.kind==='tune'?1:score;if(v!=null&&(P[l.id]==null||v>P[l.id]))P[l.id]=v;store.set('adv',P);return advStars(l,v);}
 
 /* ===================== DÉMARRAGE ===================== */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A.ctx&&A.ctx.state!=='running')A.ctx.resume();});
