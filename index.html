@@ -123,7 +123,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <!-- CHOIX INSTRUMENT -->
 <div id="tapOv" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,11,15,.92);align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:30px">🎤<br>Touche l'écran<br>pour activer le micro</div>
 <section class="screen" id="s-pick">
-  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.4</span></header>
+  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.5</span></header>
   <div class="pick">
     <button data-inst="guitar">🎸 Guitare<small>6 cordes · Mi La Ré Sol Si Mi</small></button>
     <button data-inst="uke">🪕 Ukulélé<small>4 cordes · Sol Do Mi La</small></button>
@@ -132,7 +132,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 
 <!-- HUB -->
 <section class="screen" id="s-hub">
-  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.4</span><button class="pill" id="switchInst">Changer</button></header>
+  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.5</span><button class="pill" id="switchInst">Changer</button></header>
   <button class="tile" data-go="session" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">📅</span><div><b>Séance du jour</b><span id="hubStreak">10–15 min, je te guide étape par étape</span></div></button>
   <button class="tile" id="hubBk" style="display:none;border:1px dashed #4fa3ff"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><span id="hubBkTxt"></span></div></button>
   <button class="tile" data-go="adv" style="background:linear-gradient(135deg,#1c2a4a,#1e2129);border:1px solid #2f4f8a"><span class="ic">🏰</span><div><b>Aventure <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>5 mondes, 30 niveaux (dont le CAGED), des étoiles et des boss</span></div></button>
@@ -145,6 +145,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
     <button class="tile" data-go="revision"><span class="ic">🧠</span><div><b>Révision</b><span>Je te refais bosser ce que tu rates ou ce qui est lent</span></div></button>
   </details>
   <details class="grp" data-g="learn" open><summary>📚 Apprendre</summary>
+    <button class="tile" data-go="prof" style="border:1px solid #ef5350"><span class="ic">📩</span><div><b>Les exos du prof</b><span>Ses 8 exos + Do dans les 5 positions</span></div></button>
     <button class="tile" data-go="caged" style="border:1px solid #5a4214"><span class="ic">🧩</span><div><b>Le système CAGED <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Les 5 formes qui couvrent tout le manche : voir, quiz, jouer</span></div></button>
     <button class="tile" data-go="fblList" style="border:1px solid #5a4214"><span class="ic">🧭</span><div><b>Le manche, pas à pas <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Tous les Mi, tous les La… une note à la fois, pour vrai débutant</span></div></button>
     <button class="tile" data-go="maSetup"><span class="ic">🗺️</span><div><b>Le manche</b><span>Trouve les notes + carte du manche</span></div></button>
@@ -562,6 +563,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <section class="screen" id="s-caged">
   <header><button class="back" data-go="hub">‹</button><h1>Le système CAGED</h1></header>
   <div id="cgBody">
+  <button class="tile" data-go="prof" style="background:linear-gradient(135deg,#3a1414,#1e2129);border:1px solid #ef5350"><span class="ic">📩</span><div><b>Les exos de ton prof</b><span>Ses 8 exos (F, G, Am, C) + Do dans les 5 positions, recopiés de ses schémas</span></div></button>
   <div class="card"><p class="lbl">🧩 C'est quoi ?</p>
     <p style="margin-top:0">Tu connais déjà 5 accords ouverts : <b style="color:#e05252">C</b>, <b style="color:#f5a524">A</b>, <b style="color:#34c77b">G</b>, <b style="color:#4fa3ff">E</b>, <b style="color:#b47cff">D</b>. Ça fait le mot <b>CAGED</b>.</p>
     <p><b>Le truc :</b> chacune de ces formes peut <b>glisser</b> sur le manche. Ton index remplace le sillet (le petit bout blanc en haut) : c'est un barré. Exemple : le Mi ouvert, glissé d'une case, ça donne un Fa (le fameux barré de Fa, c'est la forme de E !).</p>
@@ -584,6 +586,10 @@ details.grp:not([open])>summary::after{content:' ▸';}
   <div class="card"><div class="fb" id="cqFb"></div><p style="font-size:15px;line-height:1.45;text-align:center" id="cqTxt"></p>
     <div id="cqBtns" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div>
     <p class="hint" style="text-align:center">R = la fondamentale. Astuce : regarde sur quelle corde est la fondamentale la plus grave.</p></div>
+</section>
+<section class="screen" id="s-prof">
+  <header><button class="back" data-go="caged">‹</button><h1>Les exos du prof</h1></header>
+  <div id="profBody"></div>
 </section>
 <section class="screen" id="s-session">
   <header><button class="back" data-go="hub">‹</button><h1>Séance du jour</h1><span class="pill" id="seStreak">🔥 0</span></header>
@@ -889,7 +895,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </div>
 <script>
 'use strict';
-const VERSION='v6.4';
+const VERSION='v6.5';
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ===================== DONNÉES ===================== */
@@ -1063,6 +1069,7 @@ function go(name){
   if(name==='riffSel') renderRiffSel();
   if(name==='fblList') renderFbl();
   if(name==='adv') renderAdv();
+  if(name==='prof') renderProf();
   if(name==='caged'){renderCaged();if(cfg.inst==='guitar')renderCgEx();}
   if((name==='session'||name==='hub')&&SESS.saved){SESS.active=null;restoreCfg();}
   if(name==='tuner') startTuner();
@@ -1539,7 +1546,7 @@ $('pStart').onclick=async()=>{
   startLoop(practiceTick);
 };
 $('pEar').onclick=()=>{if(P&&P.cur)playNotes(P.cur.f.map((f,i)=>f<0?null:I().open[i]+f).filter(x=>x!=null),0.045);};
-$('pBack').onclick=()=>go(P&&P.noStat?'caged':P&&P.rev?'revision':'practiceSetup');
+$('pBack').onclick=()=>go(P&&P.back?P.back:P&&P.noStat?'caged':P&&P.rev?'revision':'practiceSetup');
 $('pSkip').onclick=()=>{if(!P)return;if(!P.noStat)addStat(P.cur.key,false);P.seq.push(P.cur);P.hits.push(false);nextPractice();};
 function showPractice(){
   P.shownAt=performance.now();
@@ -4365,6 +4372,62 @@ function renderCgEx(){const r=CGX.key;
   ].map((x,i)=>`<button class="tile" data-x="${i}"><span class="ic">${x[0]==='·'?'🎶':x[0]}</span><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`).join('');
   const F=[()=>cgQuizStart(),()=>cgShapes(r),()=>cgTour(r),...CAGED.map((S,i)=>()=>cgArp(i,r))];
   $('cgEx').querySelectorAll('[data-x]').forEach(b=>b.onclick=F[+b.dataset.x]);
+}
+
+/* ====================== V6.5 — LES EXOS DU PROF (recopiés de ses schémas) ====================== */
+/* f = cases de la corde de Mi grave → Mi aigu (-1 = ✕) ; d = doigts ; bar = barré [case, de corde, à corde] */
+const PROF={
+ pos:{fr:'Do dans les 5 positions (CAGED)',sub:'Ses 5 schémas « Position Do / La / Sol / Mi / Ré »',L:[
+  {id:'pC',t:'Do',n:'C',r:0,q:'',fr:'Position Do (forme de C)',f:[-1,3,2,0,1,0],d:[0,3,2,0,1,0]},
+  {id:'pA',t:'La',n:'C',r:0,q:'',fr:'Position La (forme de A)',f:[-1,3,5,5,5,-1],d:[0,1,2,3,4,0]},
+  {id:'pG',t:'Sol',n:'C',r:0,q:'',fr:'Position Sol (forme de G)',f:[8,7,5,5,8,-1],d:[3,2,1,1,4,0],bar:[5,2,3]},
+  {id:'pE',t:'Mi',n:'C',r:0,q:'',fr:'Position Mi (forme de E)',f:[8,10,10,9,8,-1],d:[1,3,4,2,1,0],bar:[8,0,4]},
+  {id:'pD',t:'Ré',n:'C',r:0,q:'',fr:'Position Ré (forme de D)',f:[-1,-1,10,12,13,12],d:[0,0,1,2,4,3]}]},
+ ex:{fr:'Les 8 exos numérotés',sub:'F, G, Am, C : chacun en grande forme barrée + en petite forme sur 4 cordes',L:[
+  {id:'e1',t:'1',n:'F',r:5,q:'',fr:'Exo 1 · Fa · forme de Mi (barré case 1)',f:[1,3,3,2,1,1],d:[1,3,4,2,1,1],bar:[1,0,5]},
+  {id:'e2',t:'2',n:'F',r:5,q:'',fr:'Exo 2 · Fa · forme de Ré (4 cordes)',f:[-1,-1,3,5,6,5],d:[0,0,1,2,4,3]},
+  {id:'e3',t:'3',n:'G',r:7,q:'',fr:'Exo 3 · Sol · forme de Mi (barré case 3)',f:[3,5,5,4,3,3],d:[1,3,4,2,1,1],bar:[3,0,5]},
+  {id:'e4',t:'4',n:'G',r:7,q:'',fr:'Exo 4 · Sol · forme de Ré (4 cordes)',f:[-1,-1,5,7,8,7],d:[0,0,1,2,4,3]},
+  {id:'e5',t:'5',n:'Am',r:9,q:'m',fr:'Exo 5 · La mineur · forme de Mi mineur (barré case 5)',f:[5,7,7,5,5,5],d:[1,3,4,1,1,1],bar:[5,0,5]},
+  {id:'e6',t:'6',n:'Am',r:9,q:'m',fr:'Exo 6 · La mineur · forme de Ré mineur (4 cordes)',f:[-1,-1,7,9,10,8],d:[0,0,1,3,4,2]},
+  {id:'e7',t:'7',n:'C',r:0,q:'',fr:'Exo 7 · Do · forme de Mi (barré case 8)',f:[8,10,10,9,8,8],d:[1,3,4,2,1,1],bar:[8,0,5]},
+  {id:'e8',t:'8',n:'C',r:0,q:'',fr:'Exo 8 · Do · forme de Ré (4 cordes)',f:[-1,-1,10,12,13,12],d:[0,0,1,2,4,3]}]},
+};
+const PROF_ALL=()=>PROF.pos.L.concat(PROF.ex.L);
+function itv(r,m){return {0:'1',3:'m3',4:'3',7:'5'}[((m-r)%12+12)%12]||'?';}
+function profNotes(v){const op=GUIT_OPEN;return v.f.map((f,s)=>f<0?null:{s,f,m:op[s]+f}).filter(Boolean);}
+function profFb(v){const ns=profNotes(v),fs=ns.map(n=>n.f);
+  return fretboard({fmin:Math.max(0,Math.min(...fs)-1),fmax:Math.max(Math.min(...fs)+4,Math.max(...fs)+1),dots:ns.map(n=>({s:n.s,f:n.f,label:nName(n.m),col:n.m%12===v.r?'#8f9e3a':'#d9813a',root:n.m%12===v.r}))});}
+/* signature : les notes de CE doigté qu'un autre doigté du même accord n'a pas (même en harmonique) → elles doivent sonner */
+function profChord(v){const pcs=v.q==='m'?[v.r,(v.r+3)%12,(v.r+7)%12]:[v.r,(v.r+4)%12,(v.r+7)%12],mine=profNotes(v).map(n=>n.m);
+  const others=PROF_ALL().filter(o=>o.id!==v.id&&o.r===v.r&&o.q===v.q).map(o=>profNotes(o).map(n=>n.m));
+  const H=L=>{const h=new Set();L.forEach(m=>[0,12,19,24].forEach(d=>h.add(m+d)));return h;};
+  const must=mine.filter(m=>others.some(o=>!H(o).has(m)));const hm=H(mine);const not=[...new Set(others.flat())].filter(m=>!hm.has(m)&&m<=76);
+  return {key:'prof:'+v.id,n:v.n+(v.t.length===1?' · exo '+v.t:' · position '+v.t),fr:v.fr,f:v.f,d:v.d.map(x=>x||''),barre:v.bar?{fret:v.bar[0],from:v.bar[1],to:v.bar[2]}:null,r:v.r,q:v.q,pcs,req:pcs,lv:9,
+    chk:must.length?must:mine.slice(-3),chkNot:not,cg:{fmin:Math.min(...profNotes(v).map(n=>n.f))}};}
+function profPractice(list){cgPractice(list.map(profChord),true);P.back='prof';}
+function renderProf(){
+  const grp=(G,key)=>`<p class="lbl" style="margin:16px 4px 6px">${G.fr}</p><p class="hint" style="margin:0 4px 8px">${G.sub}</p>`+G.L.map(v=>{const ns=profNotes(v);
+    return `<div class="card"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:${v.t.length===1?30:18}px;font-weight:900;color:#ef5350;min-width:40px;text-align:center">${v.t}</span><div style="flex:1"><b>${v.n}</b> <span class="hint">${esc(v.fr.replace(/^Exo \d · /,''))}</span></div></div>
+      ${profFb(v)}<p class="hint" style="margin:4px 0">Du grave à l'aigu : ${ns.map(n=>`<b>${nName(n.m)}</b> <small>(${itv(v.r,n.m)})</small>`).join(' · ')}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="pill" data-pl="${v.id}">🔊</button><button class="pill" data-go1="${v.id}" style="background:var(--acc);color:#1a1200;font-weight:800">🎯 Jouer ×3</button><button class="pill" data-ar="${v.id}">🎶 Note par note</button></div></div>`;}).join('');
+  $('profBody').innerHTML=`<div class="card"><p class="lbl">💡 Ce que ton prof te fait travailler</p><p style="margin:0;font-size:14px;line-height:1.5">
+    Les ronds <b style="color:#8f9e3a">verts</b> = la fondamentale (1), les <b style="color:#d9813a">orange</b> = la tierce (3, ou m3 en mineur) et la quinte (5), exactement comme sur ses schémas.<br>
+    Dans les 8 exos, chaque accord (F, G, Am, C) est en <b>2 versions</b> : la grande forme barrée (forme de Mi) et la petite forme sur les 4 cordes aiguës (forme de Ré). Les deux sont dans la même zone du manche : c'est ça le CAGED en pratique.<br>
+    Et F → G → Am → C, c'est une vraie suite d'accords : tu peux la jouer entièrement en barrés (1-3-5-7) ou en petites formes (2-4-6-8).</p></div>
+    <button class="tile" id="prT1" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">🚂</span><div><b>Enchaîne les 8 exos (1 → 8)</b><span>Dans l'ordre de ses feuilles</span></div></button>
+    <button class="tile" id="prT2"><span class="ic">🎸</span><div><b>F → G → Am → C en barrés (1-3-5-7)</b><span>La suite d'accords, grandes formes</span></div></button>
+    <button class="tile" id="prT3"><span class="ic">🎸</span><div><b>F → G → Am → C en petites formes (2-4-6-8)</b><span>La même suite, sur 4 cordes, plus haut sur le manche</span></div></button>
+    <button class="tile" id="prT4"><span class="ic">🧩</span><div><b>Do dans les 5 positions</b><span>Do → La → Sol → Mi → Ré, comme sur ses schémas</span></div></button>`+grp(PROF.ex)+grp(PROF.pos);
+  const by=id=>PROF_ALL().find(v=>v.id===id);
+  $('prT1').onclick=()=>profPractice(PROF.ex.L);
+  $('prT2').onclick=()=>profPractice(['e1','e3','e5','e7'].map(by));
+  $('prT3').onclick=()=>profPractice(['e2','e4','e6','e8'].map(by));
+  $('prT4').onclick=()=>profPractice(PROF.pos.L);
+  $('profBody').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{drumInit();strumAt({f:by(b.dataset.pl).f},A.ctx.currentTime+0.05,0.9,1);A.muteUntil=A.ctx.currentTime+3.5;});
+  $('profBody').querySelectorAll('[data-go1]').forEach(b=>b.onclick=()=>{const v=by(b.dataset.go1);profPractice([v,v,v]);});
+  $('profBody').querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{const v=by(b.dataset.ar),ns=profNotes(v).sort((a,c)=>a.m-c.m),fs=ns.map(n=>n.f);
+    startSeq({title:v.n+' · '+(v.t.length===1?'exo '+v.t:'position '+v.t)+' · note par note',g:{notes:upDown(ns),fmin:Math.max(0,Math.min(...fs)-1),fmax:Math.max(...fs)+1},key:'cg',back:'prof',root:v.r});});
 }
 
 /* ===================== DÉMARRAGE ===================== */
