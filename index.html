@@ -123,7 +123,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 <!-- CHOIX INSTRUMENT -->
 <div id="tapOv" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,11,15,.92);align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:30px">🎤<br>Touche l'écran<br>pour activer le micro</div>
 <section class="screen" id="s-pick">
-  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.3</span></header>
+  <header><h1>Avec quoi tu joues ?</h1><span class="ver">v6.4</span></header>
   <div class="pick">
     <button data-inst="guitar">🎸 Guitare<small>6 cordes · Mi La Ré Sol Si Mi</small></button>
     <button data-inst="uke">🪕 Ukulélé<small>4 cordes · Sol Do Mi La</small></button>
@@ -132,10 +132,10 @@ details.grp:not([open])>summary::after{content:' ▸';}
 
 <!-- HUB -->
 <section class="screen" id="s-hub">
-  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.3</span><button class="pill" id="switchInst">Changer</button></header>
+  <header><h1 id="hubTitle">🎸 Guitare</h1><span class="pill" id="verTop" style="background:var(--acc);color:#1a1200;font-weight:800">v6.4</span><button class="pill" id="switchInst">Changer</button></header>
   <button class="tile" data-go="session" style="background:linear-gradient(135deg,#3a2a0c,#1e2129);border:1px solid #5a4214"><span class="ic">📅</span><div><b>Séance du jour</b><span id="hubStreak">10–15 min, je te guide étape par étape</span></div></button>
   <button class="tile" id="hubBk" style="display:none;border:1px dashed #4fa3ff"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><span id="hubBkTxt"></span></div></button>
-  <button class="tile" data-go="adv" style="background:linear-gradient(135deg,#1c2a4a,#1e2129);border:1px solid #2f4f8a"><span class="ic">🏰</span><div><b>Aventure <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>4 mondes, 24 niveaux, des étoiles et des boss</span></div></button>
+  <button class="tile" data-go="adv" style="background:linear-gradient(135deg,#1c2a4a,#1e2129);border:1px solid #2f4f8a"><span class="ic">🏰</span><div><b>Aventure <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>5 mondes, 30 niveaux (dont le CAGED), des étoiles et des boss</span></div></button>
   <details class="grp" data-g="play" open><summary>🎸 Jouer</summary>
     <button class="tile" data-go="practiceSetup"><span class="ic">🎯</span><div><b>Accords – entraînement</b><span>Tu joues, ça passe au suivant quand c'est bon</span></div></button>
     <button class="tile" data-go="chronoSetup"><span class="ic">⏱️</span><div><b>Accords – chrono</b><span>Métronome, ça défile tout seul, score à la fin</span></div></button>
@@ -145,6 +145,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
     <button class="tile" data-go="revision"><span class="ic">🧠</span><div><b>Révision</b><span>Je te refais bosser ce que tu rates ou ce qui est lent</span></div></button>
   </details>
   <details class="grp" data-g="learn" open><summary>📚 Apprendre</summary>
+    <button class="tile" data-go="caged" style="border:1px solid #5a4214"><span class="ic">🧩</span><div><b>Le système CAGED <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Les 5 formes qui couvrent tout le manche : voir, quiz, jouer</span></div></button>
     <button class="tile" data-go="fblList" style="border:1px solid #5a4214"><span class="ic">🧭</span><div><b>Le manche, pas à pas <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Tous les Mi, tous les La… une note à la fois, pour vrai débutant</span></div></button>
     <button class="tile" data-go="maSetup"><span class="ic">🗺️</span><div><b>Le manche</b><span>Trouve les notes + carte du manche</span></div></button>
     <button class="tile" data-go="gmSetup" style="border:1px solid #5a4214"><span class="ic">🎮</span><div><b>Jeux de gammes <span class="pill" style="background:var(--acc);color:#1a1200;font-size:11px;padding:2px 7px">NOUVEAU</span></b><span>Course, combat, intrus, écho : les gammes en jouant</span></div></button>
@@ -550,13 +551,39 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </section>
 <section class="screen" id="s-adv">
   <header><button class="back" data-go="hub">‹</button><h1>Aventure</h1><span class="pill" id="advStars">⭐ 0</span></header>
-  <div class="card"><p class="hint" style="margin:0">4 mondes, 24 niveaux. Chaque niveau rapporte jusqu'à ⭐⭐⭐. Au moins 1 étoile = le niveau suivant se débloque. Chaque monde finit par un 👑 boss.</p></div>
+  <div class="card"><p class="hint" style="margin:0">5 mondes, 30 niveaux. Chaque niveau rapporte jusqu'à ⭐⭐⭐. Au moins 1 étoile = le niveau suivant se débloque. Chaque monde finit par un 👑 boss.</p></div>
   <div id="advMap"></div>
 </section>
 <section class="screen" id="s-riffSel">
   <header><button class="back" data-go="gmSetup">‹</button><h1>Riff Hero</h1></header>
   <div class="card"><p class="hint" style="margin:0">Les notes défilent sur la route <b>au rythme</b> (comme Guitar Hero) : joue chaque note quand elle touche la ligne orange. Le numéro = la case. En 🐢 Débutant, <b>la route s'arrête et t'attend</b> à chaque note.</p></div>
   <div id="riffList"></div>
+</section>
+<section class="screen" id="s-caged">
+  <header><button class="back" data-go="hub">‹</button><h1>Le système CAGED</h1></header>
+  <div id="cgBody">
+  <div class="card"><p class="lbl">🧩 C'est quoi ?</p>
+    <p style="margin-top:0">Tu connais déjà 5 accords ouverts : <b style="color:#e05252">C</b>, <b style="color:#f5a524">A</b>, <b style="color:#34c77b">G</b>, <b style="color:#4fa3ff">E</b>, <b style="color:#b47cff">D</b>. Ça fait le mot <b>CAGED</b>.</p>
+    <p><b>Le truc :</b> chacune de ces formes peut <b>glisser</b> sur le manche. Ton index remplace le sillet (le petit bout blanc en haut) : c'est un barré. Exemple : le Mi ouvert, glissé d'une case, ça donne un Fa (le fameux barré de Fa, c'est la forme de E !).</p>
+    <p><b>Le vrai secret :</b> pour UN même accord (disons Do), les 5 formes s'emboîtent <b>les unes après les autres</b> le long du manche, toujours dans le même ordre <b>C → A → G → E → D</b>, puis ça recommence. Comme les wagons d'un train : la fin d'un wagon touche le début du suivant (elles partagent des notes).</p>
+    <p style="margin-bottom:0"><b>Pourquoi ton prof veut ça :</b> tu pourras jouer n'importe quel accord n'importe où, tu sauras toujours où est la fondamentale (la « maison »), et plus tard les gammes et les solos se rangent autour de ces 5 formes. C'est LA carte du manche.</p></div>
+  <div class="card"><p class="lbl">👀 Voir les 5 formes</p>
+    <div class="chips sm" id="cgKeyChips"></div><div class="chips sm" id="cgShapeChips" style="margin-top:6px"></div>
+    <div class="fb" id="cgFb"></div>
+    <p style="font-size:14px;line-height:1.45;margin:6px 0" id="cgInfo"></p>
+    <p style="font-size:14px;line-height:1.45;margin:6px 0" id="cgOrder"></p>
+    <button class="pill" id="cgListen">🔊 Écouter</button></div>
+  <div class="card"><p class="lbl">🪜 Comment l'apprendre (dans l'ordre)</p>
+    <p style="margin:0;font-size:14px;line-height:1.5">1) Fais le <b>quiz</b> jusqu'à reconnaître les 5 formes d'un coup d'œil.<br>2) En <b>Do</b> : les arpèges de chaque forme (note par note), puis les 5 formes en accord.<br>3) <b>Le tour du manche</b> en Do : C → A → G → E → D sans t'arrêter.<br>4) Recommence en <b>Sol</b>, puis <b>La</b>, <b>Ré</b>, <b>Mi</b>.<br>💡 Ne te bloque pas sur les barrés au début : l'important, c'est de <b>voir</b> où est chaque forme et où sont les R. Joue les cordes de la forme sans les ✕.<br>🎤 Petite limite honnête : en Do, la forme de C et la forme de G (case 5) ont <b>exactement les mêmes notes</b>, pareil pour A et E (case 3 et 8). Le micro ne peut pas les différencier : là, c'est tes yeux qui comptent.</p></div>
+  <p class="lbl" style="margin:14px 4px 6px">🎸 S'entraîner (avec le micro)</p>
+  <div id="cgEx"></div>
+  </div>
+</section>
+<section class="screen" id="s-cgQuiz">
+  <header><button class="back" data-go="caged">‹</button><h1>Quelle forme ?</h1></header>
+  <div class="card"><div class="fb" id="cqFb"></div><p style="font-size:15px;line-height:1.45;text-align:center" id="cqTxt"></p>
+    <div id="cqBtns" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div>
+    <p class="hint" style="text-align:center">R = la fondamentale. Astuce : regarde sur quelle corde est la fondamentale la plus grave.</p></div>
 </section>
 <section class="screen" id="s-session">
   <header><button class="back" data-go="hub">‹</button><h1>Séance du jour</h1><span class="pill" id="seStreak">🔥 0</span></header>
@@ -862,7 +889,7 @@ details.grp:not([open])>summary::after{content:' ▸';}
 </div>
 <script>
 'use strict';
-const VERSION='v6.3';
+const VERSION='v6.4';
 document.addEventListener('DOMContentLoaded',()=>{});
 
 /* ===================== DONNÉES ===================== */
@@ -1036,6 +1063,7 @@ function go(name){
   if(name==='riffSel') renderRiffSel();
   if(name==='fblList') renderFbl();
   if(name==='adv') renderAdv();
+  if(name==='caged'){renderCaged();if(cfg.inst==='guitar')renderCgEx();}
   if((name==='session'||name==='hub')&&SESS.saved){SESS.active=null;restoreCfg();}
   if(name==='tuner') startTuner();
 }
@@ -1379,7 +1407,8 @@ function judge(ch,target){
   const deadStr=[];
   if(P.str) E.forEach((m,i)=>{if(m!=null&&noteSm[m]<(m<48?0.015:P.str)) deadStr.push(i);});
   if(deadStr.length) ok=false;
-  return {ok,best:best.key,bs,st,missing,extra,wrong,deadStr,strHeard,extMiss,xRing:xr};
+  let posMiss=[];if(target.chk){posMiss=target.chk.filter(m=>noteSm[m]<0.03&&!(m<52&&noteSm[m+12]>0.05));if(target.chkNot)target.chkNot.forEach(m=>{if(noteSm[m]>0.12)posMiss.push(m);});if(posMiss.length)ok=false;}
+  return {ok,best:best.key,bs,st,missing,extra,wrong,deadStr,strHeard,extMiss,xRing:xr,posMiss};
 }
 
 /* ===================== DIAGRAMMES ===================== */
@@ -1510,8 +1539,8 @@ $('pStart').onclick=async()=>{
   startLoop(practiceTick);
 };
 $('pEar').onclick=()=>{if(P&&P.cur)playNotes(P.cur.f.map((f,i)=>f<0?null:I().open[i]+f).filter(x=>x!=null),0.045);};
-$('pBack').onclick=()=>go(P&&P.rev?'revision':'practiceSetup');
-$('pSkip').onclick=()=>{if(!P)return;addStat(P.cur.key,false);P.seq.push(P.cur);P.hits.push(false);nextPractice();};
+$('pBack').onclick=()=>go(P&&P.noStat?'caged':P&&P.rev?'revision':'practiceSetup');
+$('pSkip').onclick=()=>{if(!P)return;if(!P.noStat)addStat(P.cur.key,false);P.seq.push(P.cur);P.hits.push(false);nextPractice();};
 function showPractice(){
   P.shownAt=performance.now();
   const c=P.cur;chordLabel(c,'pName','pFr');P.helped=false;
@@ -1540,6 +1569,7 @@ function showHelp(byUser){if(!P||!P.cur)return;P.helped=true;$('pDiag').innerHTM
   if(cfg.nameMode)$('pFr').textContent=cfg.nameMode===1?P.cur.fr:P.cur.n;}
 $('pHelp').onclick=()=>showHelp(true);
 function nextPractice(){
+  if(P.seqOrder){P.idx++;if(P.idx>=P.list.length){stopLoops();showResults(P.seq,P.hits,P.again);return;}P.cur=P.list[P.idx];P.hold=0;P.acc=0;resetChroma();showPractice();return;}
   if(P.rev){if(P.seq.length>=P.revN){stopLoops();showResults(P.seq,P.hits,P.again||startRevPractice);return;}P.cur=P.rand?randPick(P.list,P.cur):weightedPick(P.list,P.cur);}
   else if(cfg.order){P.cur=pickNext(P.list,P.cur);} else {P.idx=(P.idx+1)%P.list.length;P.cur=P.list[P.idx];}
   P.hold=0;P.acc=0;resetChroma();showPractice();
@@ -1559,7 +1589,7 @@ function practiceTick(ts){
     if(!P.hold)P.hold=ts;
     $('pStatus').textContent='Oui… tiens-le !';$('pStatus').style.color='var(--ok)';
     if(P.acc>SEV[cfg.sev].hold){P.acc=0;
-      P.done++;addStat(P.cur.key,!P.helped,performance.now()-P.shownAt);P.seq.push(P.cur);P.hits.push(!P.helped);ding();
+      P.done++;if(!P.noStat)addStat(P.cur.key,!P.helped,performance.now()-P.shownAt);P.seq.push(P.cur);P.hits.push(!P.helped);ding();
       if((cfg.diagMode||0)>0&&!P.helped){$('pDiag').innerHTML=diagram(P.cur);}
       $('pStatus').textContent=P.helped?'✓ Bravo (avec l\'aide)':'✓ Bravo !';
       if(res.xRing&&res.xRing.length)$('pStatus').textContent+=' · (la corde '+res.xRing.map(m=>strFull(I().open.indexOf(m))).join(', ')+' sonnait : essaie de l\'éviter)';
@@ -1575,6 +1605,7 @@ function practiceTick(ts){
     else if(res.missing.length) msg='Il manque : '+res.missing.map(p=>PC_FR[p]).join(', ');
     else if(res.wrong.length){const xs=P.cur.f.map((f,i)=>f<0&&res.wrong.some(m=>m===I().open[i]||m===I().open[i]+12)?i:-1).filter(i=>i>=0);
       msg=xs.length?'Ne gratte pas la corde '+xs.map(i=>strFull(i)).join(', ')+' (✕ sur le schéma)':'Fausse note : '+[...new Set(res.wrong.map(m=>PC_FR[m%12]))].join(', ')+' — vérifie tes doigts';}
+    else if(res.posMiss&&res.posMiss.length) msg='C\'est bien l\'accord, mais pas à cet endroit du manche : regarde la case de départ ('+(P.cur.cg?'case '+Math.max(1,P.cur.cg.fmin):'')+')';
     else if(res.extMiss.length) msg='Il manque '+res.extMiss.map(i=>PC_FR[(I().open[i]+P.cur.f[i])%12]+' (corde '+I().strNames[i]+')').join(', ');
     else if(res.deadStr.length) msg='Corde '+res.deadStr.map(i=>I().strNames[i]).join(', ')+' pas entendue (étouffée ?)';
     else if(res.extra.length) msg='Note en trop : '+res.extra.map(p=>PC_FR[p]).join(', ');
@@ -1751,8 +1782,8 @@ function fretboard(o){
     g+=`<text x="${cfg.lefty?W-L+8:L-8}" y="${y+4}" text-anchor="${cfg.lefty?'start':'end'}" font-size="11" font-weight="700" fill="${hl?'#f5a524':'#9aa1b0'}">${inst.strNames[s]}</text>`;}
   for(let f=fmin;f<=fmax;f++) g+=`<text x="${X(f)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#6c7383">${f}</text>`;
   const col={ghost:['#3b1d5c','#b47cff','#e6d4ff'],todo:['#272b35','#9aa1b0','#9aa1b0'],cur:['#f5a524','#f5a524','#1a1200'],done:['#34c77b','#34c77b','#04210f'],miss:['#ef5350','#ef5350','#fff'],ans:['#4fa3ff','#4fa3ff','#fff'],root:['#3a2f18','#f5a524','#f5a524']};
-  for(const d of (o.dots||[])){const c=col[d.st||'todo'];const x=X(d.f),y=Y(d.s);
-    g+=`<circle cx="${x}" cy="${y}" r="${d.st==='cur'?12:10.5}" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;
+  for(const d of (o.dots||[])){if(d.f<o.fmin||d.f>o.fmax)continue;const c=d.col?[d.col,d.root?'#ffffff':d.col,'#111']:col[d.st||'todo'];const x=X(d.f),y=Y(d.s);
+    g+=`<circle cx="${x}" cy="${y}" r="${d.st==='cur'||d.root?12:10.5}" fill="${c[0]}" stroke="${c[1]}" stroke-width="${d.col&&d.root?3:2}"/>`;
     if(d.label!=null) g+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${String(d.label).length>2?8:10}" font-weight="800" fill="${c[2]}">${d.label}</text>`;}
   return g+'</svg>';
 }
@@ -4229,6 +4260,13 @@ const ADV=[
   {id:'d4',fr:'L\'écho',kind:'game',goal:70,run:()=>startGame('echo')},
   {id:'d5',fr:'Am ↔ D en 1 minute',kind:'om',goal:25,run:()=>startOneMin('Am','D')},
   {id:'d6',fr:'👑 Boss final : Riff Hero « Chug metal »',kind:'game',goal:85,run:()=>{GM.riff=RIFFS[6];startGame('riff');}}]},
+ {w:'🧩 Monde 5 · CAGED',lv:[
+  {id:'e1',fr:'Quiz : quelle forme ?',kind:'cgq',goal:80,run:()=>cgQuizStart()},
+  {id:'e2',fr:'Arpège Do · forme de C',kind:'warm',goal:90,run:()=>cgArp(0,0)},
+  {id:'e3',fr:'Arpège Do · forme de A',kind:'warm',goal:90,run:()=>cgArp(1,0)},
+  {id:'e4',fr:'Les 5 formes de Do',kind:'rev',goal:80,run:()=>cgShapes(0)},
+  {id:'e5',fr:'Le tour du manche en Do',kind:'rev',goal:80,run:()=>cgTour(0)},
+  {id:'e6',fr:'👑 Boss : le tour du manche en Sol',kind:'rev',goal:80,run:()=>cgTour(7)}]},
 ];
 function advStars(l,v){if(v==null)return 0;if(l.kind==='tune')return 3;return v>=l.goal?3:v>=l.goal*0.8?2:v>=l.goal*0.6?1:0;}
 function renderAdv(){
@@ -4242,6 +4280,92 @@ function renderAdv(){
     SESS.active=l.id;SESS.kind=l.kind;SESS.ctrl=false;SESS.adv=l;SESS.lastScore=null;hideSessBar();l.run();});
 }
 function advRecord(l,score){const P=store.get('adv',{});const v=l.kind==='tune'?1:score;if(v!=null&&(P[l.id]==null||v>P[l.id]))P[l.id]=v;store.set('adv',P);return advStars(l,v);}
+
+/* ====================== V6.4 — LE SYSTÈME CAGED ======================
+   5 formes d'accords ouverts (C, A, G, E, D) qu'on déplace sur le manche. Pour UN accord, les 5 formes
+   s'emboîtent le long du manche, toujours dans l'ordre C → A → G → E → D (puis ça recommence). */
+const CAGED=[
+ {k:'C',fr:'Do',r:0,f:[-1,3,2,0,1,0],d0:[0,3,2,0,1,0],d1:[0,4,3,1,2,1],bar:[3,5],col:'#e05252',root:'corde de La (annulaire) + corde de Si'},
+ {k:'A',fr:'La',r:9,f:[-1,0,2,2,2,0],d0:[0,0,1,2,3,0],d1:[0,1,3,3,3,1],bar:[1,5],col:'#f5a524',root:'corde de La (index en barré) + corde de Sol'},
+ {k:'G',fr:'Sol',r:7,f:[3,2,0,0,0,3],d0:[2,1,0,0,0,3],d1:[3,2,1,1,1,4],bar:[2,4],col:'#34c77b',root:'Mi grave + corde de Sol + Mi aigu'},
+ {k:'E',fr:'Mi',r:4,f:[0,2,2,1,0,0],d0:[0,2,3,1,0,0],d1:[1,3,4,2,1,1],bar:[0,5],col:'#4fa3ff',root:'Mi grave (index en barré) + corde de Ré + Mi aigu'},
+ {k:'D',fr:'Ré',r:2,f:[-1,-1,0,2,3,2],d0:[0,0,0,1,3,2],d1:[0,0,1,2,4,3],bar:null,col:'#b47cff',root:'corde de Ré + corde de Si'},
+];
+const CG_KEYS=[0,7,9,2,4,5];// Do Sol La Ré Mi Fa
+const CGX={key:0,sel:-1};
+/* une forme placée pour un accord : décalage, cases, notes, fondamentales */
+function cagedShape(si,root,octUp){const S=CAGED[si],op=GUIT_OPEN;let k=((root-S.r)%12+12)%12;if(octUp)k+=12;
+  const f=S.f.map(x=>x<0?-1:x+k),notes=[];f.forEach((x,s)=>{if(x>=0)notes.push({s,f:x,m:op[s]+x,root:(op[s]+x)%12===root});});
+  const fs=notes.map(n=>n.f);return {si,S,k,f,notes,fmin:Math.min(...fs),fmax:Math.max(...fs)};}
+const GUIT_OPEN=[40,45,50,55,59,64];
+/* les 5 formes d'un accord, rangées le long du manche (cases 0 à 15) */
+function cagedAll(root){const L=[];for(let si=0;si<5;si++){const a=cagedShape(si,root,false);L.push(a);if(a.fmax+12<=17&&a.k<4){L.push(cagedShape(si,root,true));}}
+  return L.sort((a,b)=>a.fmin-b.fmin||a.fmax-b.fmax);}
+function cagedOrder(root){const L=[];for(let si=0;si<5;si++)L.push(cagedShape(si,root,false));const st=L.reduce((a,b)=>a.k<=b.k?a:b);
+  const out=[];let i=st.si;for(let j=0;j<5;j++){out.push(L[i]);i=(i+1)%5;}return out;}// C→A→G→E→D en partant de la plus basse
+function cagedChord(sh,root){const r=root,n=PC_EN[r],pcs=[r,(r+4)%12,(r+7)%12];
+  return {key:'cg:'+n+':'+sh.S.k,n:n+' · forme de '+sh.S.k,fr:PC_FR[r]+' majeur · forme de '+sh.S.fr+(sh.k?' (case '+Math.max(1,sh.fmin)+')':' (ouvert)'),f:sh.f,d:(sh.k?sh.S.d1:sh.S.d0).map(x=>x||''),barre:sh.k&&sh.S.bar?{fret:sh.k,from:sh.S.bar[0],to:sh.S.bar[1]}:null,r,q:'',pcs,req:pcs,lv:9,
+    // pour vérifier que tu es AU BON ENDROIT du manche : les 3 cordes les plus aiguës de la forme doivent sonner pile
+    chk:cagedMust(sh,root),chkNot:cagedNot(sh,root),cg:sh};}
+/* les notes qui « signent » cette forme : au moins une autre forme du même accord ne les a pas (même pas en harmonique) */
+function cagedMust(sh,root){const others=[];for(let si=0;si<5;si++){if(si===sh.si)continue;const o=cagedShape(si,root,false);const h=new Set();o.notes.forEach(n=>[0,12,19,24].forEach(d=>h.add(n.m+d)));others.push(h);}
+  const L=sh.notes.map(n=>n.m).filter(m=>others.some(h=>!h.has(m)));return L.length?L:sh.notes.filter(x=>x.s>=3).map(x=>x.m);}
+/* notes qu'on entendrait si tu jouais une AUTRE forme du même accord (et qui ne sont pas des harmoniques de celle-ci) */
+function cagedNot(sh,root){const mine=sh.notes.map(n=>n.m),harm=new Set();mine.forEach(m=>[0,12,19,24,28,31].forEach(d=>harm.add(m+d)));
+  const other=new Set();for(let si=0;si<5;si++){if(si===sh.si)continue;[false,true].forEach(up=>{const o=cagedShape(si,root,up);if(o.fmax<=17)o.notes.forEach(n=>other.add(n.m));});}
+  return [...other].filter(m=>!harm.has(m)&&!mine.includes(m)&&m<=76);}
+function cagedFb(root,only,opts){opts=opts||{};const L=cagedAll(root),dots=[],seen={};
+  L.forEach(sh=>{if(only!=null&&sh.si!==only)return;sh.notes.forEach(n=>{const id=n.s+':'+n.f;if(seen[id]&&only==null){seen[id].col2=sh.S.col;return;}
+    const d={s:n.s,f:n.f,label:n.root?'R':(opts.names?nName(n.m):sh.S.k),col:sh.S.col,root:n.root};seen[id]=d;dots.push(d);});});
+  return fretboard({fmin:0,fmax:15,dots});}
+function renderCaged(){
+  if(cfg.inst!=='guitar'){$('cgBody').innerHTML='<div class="card"><p>Le système CAGED est fait pour la <b>guitare</b> (6 cordes). Passe en mode guitare pour l\'utiliser 🎸</p></div>';return;}
+  $('cgKeyChips').innerHTML=CG_KEYS.map(r=>`<button class="chip ${CGX.key===r?'on':''}" data-r="${r}">${PC_EN[r]} <small>${PC_FR[r]}</small></button>`).join('');
+  $('cgKeyChips').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{CGX.key=+b.dataset.r;renderCaged();});
+  $('cgShapeChips').innerHTML=`<button class="chip ${CGX.sel<0?'on':''}" data-s="-1">Toutes</button>`+CAGED.map((S,i)=>`<button class="chip ${CGX.sel===i?'on':''}" data-s="${i}" style="border-color:${S.col};${CGX.sel===i?'background:'+S.col+';color:#111':''}">${S.k}</button>`).join('');
+  $('cgShapeChips').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{CGX.sel=+b.dataset.s;renderCaged();});
+  $('cgFb').innerHTML=cagedFb(CGX.key,CGX.sel<0?null:CGX.sel,{names:CGX.sel>=0});
+  const O=cagedOrder(CGX.key);
+  $('cgOrder').innerHTML='Pour <b>'+PC_FR[CGX.key]+' majeur</b>, en montant sur le manche : '+O.map(sh=>`<b style="color:${sh.S.col}">${sh.S.k}</b> <small>(case ${sh.fmin})</small>`).join(' → ')+' → puis ça recommence 12 cases plus haut.';
+  if(CGX.sel>=0){const S=CAGED[CGX.sel],sh=cagedShape(CGX.sel,CGX.key,false);
+    $('cgInfo').innerHTML=`<b style="color:${S.col}">Forme de ${S.k}</b> = l'accord de ${S.fr} ouvert, déplacé de <b>${sh.k} case${sh.k>1?'s':''}</b>${sh.k?' (ton index remplace le sillet)':''}.<br>Les <b>R</b> = la fondamentale (${PC_FR[CGX.key]}) : ${S.root}.`;}
+  else $('cgInfo').innerHTML='Chaque couleur = une forme. Les <b>R</b> = les fondamentales ('+PC_FR[CGX.key]+'). Les formes voisines <b>partagent des notes</b> : c\'est ce qui les fait s\'emboîter comme des pièces de puzzle.';
+}
+$('cgListen').onclick=()=>{if(CGX.sel<0){drumInit();const O=cagedOrder(CGX.key);O.forEach((sh,i)=>strumAt({f:sh.f},A.ctx.currentTime+0.1+i*1.1,0.8));A.muteUntil=A.ctx.currentTime+7;}
+  else{drumInit();strumAt({f:cagedShape(CGX.sel,CGX.key,false).f},A.ctx.currentTime+0.05,0.9);A.muteUntil=A.ctx.currentTime+3;}};
+/* --- exercices --- */
+function cgPractice(list,ordered,title){
+  go('practice');P={list,idx:0,cur:ordered?list[0]:randPick(list,null),hold:0,lock:0,done:0,tries:0,rev:true,rand:!ordered,seqOrder:!!ordered,revN:ordered?list.length:10,seq:[],hits:[],noStat:true,
+    again:()=>cgPractice(list,ordered,title)};
+  showPractice();mic($('errPractice')).then(ok=>{if(ok){resetChroma();startLoop(practiceTick);}});
+}
+function cgTour(root){const O=cagedOrder(root);cgPractice(O.map(sh=>cagedChord(sh,root)),true);}
+function cgShapes(root){const O=cagedOrder(root);cgPractice(O.map(sh=>cagedChord(sh,root)),false);}
+function cgArp(si,root){const sh=cagedShape(si,root,false),ns=sh.notes.slice().sort((a,b)=>a.m-b.m);
+  startSeq({title:'Arpège '+PC_EN[root]+' · forme de '+CAGED[si].k,g:{notes:upDown(ns),fmin:Math.max(0,sh.fmin-1),fmax:sh.fmax+1},key:'cg',back:'caged',root});}
+/* quiz : « c'est quelle forme ? » */
+const CQ={};
+function cgQuizStart(){Object.assign(CQ,{n:0,ok:0,cur:null});go('cgQuiz');cgQuizNext();}
+function cgQuizNext(){if(CQ.n>=10){const pc=CQ.ok*10;$('cqTxt').innerHTML='<b style="font-size:24px">'+CQ.ok+' / 10</b><br>'+(pc>=90?'Tu les reconnais les yeux fermés 👏':pc>=70?'Pas mal ! Refais-le demain.':'Regarde encore les formes dans « Voir », puis réessaie.');
+    $('cqBtns').innerHTML='<button class="big" id="cqAgain">Rejouer</button>';$('cqAgain').onclick=cgQuizStart;SESS.lastScore=pc;setTimeout(()=>sessDone('cgq'),50);return;}
+  const root=CG_KEYS[Math.floor(Math.random()*CG_KEYS.length)],si=Math.floor(Math.random()*5),sh=cagedShape(si,root,false);CQ.cur={si,root,sh};CQ.n++;
+  $('cqFb').innerHTML=fretboard({fmin:Math.max(0,sh.fmin-2),fmax:Math.max(sh.fmin+5,sh.fmax+1),dots:sh.notes.map(n=>({s:n.s,f:n.f,label:n.root?'R':'',st:n.root?'root':'ans'}))});
+  $('cqTxt').innerHTML='Question '+CQ.n+' / 10 · C\'est un accord de <b>'+PC_FR[root]+'</b>. <b>Quelle forme ?</b>';
+  $('cqBtns').innerHTML=CAGED.map((S,i)=>`<button class="pill" data-q="${i}" style="font-size:22px;font-weight:900;padding:12px 18px;border:2px solid ${S.col}">${S.k}</button>`).join(' ');
+  $('cqBtns').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const good=+b.dataset.q===CQ.cur.si;if(good){CQ.ok++;ding();}
+    b.style.background=good?'var(--ok)':'var(--ko)';$('cqTxt').innerHTML=(good?'✅ Oui ! ':'❌ Non, c\'était la forme de <b>'+CAGED[CQ.cur.si].k+'</b>. ')+'(l\'accord de '+CAGED[CQ.cur.si].fr+' ouvert, déplacé de '+CQ.cur.sh.k+' cases)';
+    $('cqBtns').querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(cgQuizNext,good?900:2200);});
+}
+function renderCgEx(){const r=CGX.key;
+  $('cgEx').innerHTML=[
+   ['🧠','Quiz : quelle forme ?','On te montre une forme sur le manche, tu dis si c\'est C, A, G, E ou D. Sans guitare, juste les yeux.',()=>cgQuizStart()],
+   ['🎯','Les 5 formes de '+PC_FR[r]+' (dans le désordre)','L\'app te demande une forme, tu la joues. Elle vérifie que c\'est le bon accord ET au bon endroit du manche.',()=>cgShapes(r)],
+   ['🚂','Le tour du manche en '+PC_FR[r],'Les 5 formes à la suite, de la plus basse à la plus haute : '+cagedOrder(r).map(sh=>sh.S.k).join(' → ')+'. Le grand classique.',()=>cgTour(r)],
+   ...CAGED.map((S,i)=>[S.k==='E'?'🎼':'·','Arpège '+PC_FR[r]+' · forme de '+S.k,'Note par note : tes doigts apprennent où sont les notes de l\'accord dans cette forme.',()=>cgArp(i,r)])
+  ].map((x,i)=>`<button class="tile" data-x="${i}"><span class="ic">${x[0]==='·'?'🎶':x[0]}</span><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`).join('');
+  const F=[()=>cgQuizStart(),()=>cgShapes(r),()=>cgTour(r),...CAGED.map((S,i)=>()=>cgArp(i,r))];
+  $('cgEx').querySelectorAll('[data-x]').forEach(b=>b.onclick=F[+b.dataset.x]);
+}
 
 /* ===================== DÉMARRAGE ===================== */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A.ctx&&A.ctx.state!=='running')A.ctx.resume();});
